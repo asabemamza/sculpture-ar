@@ -1,0 +1,52 @@
+# Sculpture AR: how each piece is made
+
+Tara (the first piece) set the standard. Repeat these steps for every new sculpture.
+
+## Inputs per sculpture
+- The 3D scan as a `.glb` (metres, base at y = 0)
+- A clean photo of the real piece on white (for leaf/texture reference and the postcard)
+- The piece's name and real size (H × W × D cm)
+- What should move (leaves, petals, beads…) and anything unique about its animation
+
+## Build (what `build_sculpture.py` does for Tara)
+1. **Keep the scan untouched**: geometry and texture copied byte for byte; only smooth normals are added.
+2. **Breathing details on the sculpture**: green glazed leaves are found on the scan texture
+   (`tools/seg.py`), each rigged to a joint hinged at its stem end, tips lifting outward
+   up to ~1 cm (real size) on their own rhythm. 25 leaves on Tara.
+3. **Floating elements**: 5 solid sculpted leaves (`tools/leaf3d.py`: real thickness, carved veins,
+   rounded rim, wavy edge) built from a photo of a real glazed leaf. They drift in wavy, uneven
+   paths that hug the sculpture's outline about 2.5–3.5 cm away, never touching it or each other.
+4. **Loop**: 12 s at 30 fps, seamless.
+5. **AR size**: everything scaled ×4 (`S = 4.0`), so the piece opens at about 4× life size; pinch to resize.
+6. **Grounding**: the iPhone file anchors to horizontal surfaces (floor or table).
+7. **Outputs**: `<name>.glb` (Android/web, skinned + animated) and `<name>.usdz`
+   (iPhone, UsdSkel + time-sampled leaves). Both must be rebuilt together after any change.
+8. Preview stills/video with `tools/render2.py` before publishing.
+
+For a new piece, copy `build_sculpture.py`, point `SRC` at the new scan, rename outputs,
+and retune what is detected (hue range in `seg.py`) and what floats (leaf textures, count,
+heights, gaps, speed). Then check the clearance printout: no floating element may touch the piece.
+
+## Publish
+- Page: `/<name>/index.html` (copy `/tara/index.html`; change title, h1, alt text, size, file names).
+- Models: `/models/<name>.glb`, `/models/<name>.usdz`; poster: `/posters/<name>.webp`.
+- Bump the `?v=` number on the model and poster links on every update so phones fetch the new files.
+- Add a card to the gallery (`/index.html`).
+- Push to `main`; Vercel deploys automatically.
+
+## Domain naming
+- Each sculpture gets its own Vercel domain on this project: **`<name>-sculpture.vercel.app`**,
+  added in Vercel → project → Domains → Add Existing (Connect to Production).
+- Its QR code points to **`https://<name>-sculpture.vercel.app/<name>`**.
+- Tara: `https://tara-sculpture.vercel.app/tara` (old `/lady-tara` redirects to `/tara`).
+
+## Postcard (A5 landscape, white, single-sided)
+Made on the "Tara AR Postcard" design canvas. Layout set by the artist:
+- Large QR code on the left (the biggest element).
+- Right column centred: sculpture photo cut out from white, then the name in capitals
+  (Manrope 600, ~43 px), then the headline in Inter italic 600 (~23 px):
+  "Scan & place in space to activate the sculpture and for an immersive experience".
+- Bottom: hairline divider, a centred mustard (#8A6A10) "CAPTURE" label, one centred line:
+  "Take a photo or record your AR experience | Place it on the floor or a table | Pinch to resize | Walk around it",
+  then "3D scan of the original work" in small grey.
+- Always regenerate the QR for the sculpture's own domain and test that it scans before printing.
