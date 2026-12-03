@@ -50,3 +50,10 @@ Made on the "Tara AR Postcard" design canvas. Layout set by the artist:
   "Take a photo or record your AR experience | Place it on the floor or a table | Pinch to resize | Walk around it",
   then "3D scan of the original work" in small grey.
 - Always regenerate the QR for the sculpture's own domain and test that it scans before printing.
+
+## Gooma (2nd piece)
+- Scan: Abound, 30 × 22 × 25 cm; 8K texture reduced to 4K JPEG (q90) before building to keep files phone-sized.
+- 31 leaves on the sculpture breathe (same rig as Tara).
+- Floating leaves: recoloured to Gooma's sage green; motion is its own: **tilted orbits**, like leaves
+  caught in an updraft, rising up one side past the crown and drifting down the other.
+- Build: `pipeline/gooma/build_gooma.py`. Page `/gooma`, domain `gooma-sculpture.vercel.app`.
