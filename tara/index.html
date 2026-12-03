@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lady Tara — View in Your Space</title>
-<meta name="description" content="Lady Tara, a ceramic sculpture, in 3D and augmented reality. Place it in your room, walk around it and pinch to resize.">
-<meta property="og:title" content="Lady Tara — View in Your Space">
+<title>Tara — View in Your Space</title>
+<meta name="description" content="Tara, a ceramic sculpture, in 3D and augmented reality. Place it in your room, walk around it and pinch to resize.">
+<meta property="og:title" content="Tara — View in Your Space">
 <meta property="og:description" content="A ceramic sculpture in augmented reality. Scan, place, walk around it.">
-<meta property="og:image" content="/posters/lady-tara.webp?v=3">
+<meta property="og:image" content="/posters/tara.webp?v=4">
 <meta name="theme-color" content="#f3f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" href="/models/lady-tara.glb?v=3" as="fetch" type="model/gltf-binary" crossorigin>
+<link rel="preload" href="/models/tara.glb?v=4" as="fetch" type="model/gltf-binary" crossorigin>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
   :root {
@@ -100,7 +100,7 @@
 </head>
 <body>
   <header>
-    <h1>Lady Tara</h1>
+    <h1>Tara</h1>
     <div class="meta"><em>Ceramic sculpture</em><br>35 × 23 × 22 cm</div>
   </header>
 
@@ -111,10 +111,10 @@
       ios-src          -> animated USDZ for iPhone/iPad (AR Quick Look)
     -->
     <model-viewer id="mv"
-      src="/models/lady-tara.glb?v=3"
-      ios-src="/models/lady-tara.usdz?v=3"
-      poster="/posters/lady-tara.webp?v=3"
-      alt="Lady Tara, a dark-glazed ceramic head with braided hair and green glazed leaves, with five leaves drifting around it"
+      src="/models/tara.glb?v=4"
+      ios-src="/models/tara.usdz?v=4"
+      poster="/posters/tara.webp?v=4"
+      alt="Tara, a dark-glazed ceramic head with braided hair and green glazed leaves, with five leaves drifting around it"
       ar
       ar-modes="webxr scene-viewer quick-look"
       ar-scale="auto"
@@ -132,7 +132,7 @@
       shadow-softness="0.9"
       interaction-prompt="none"
       loading="eager">
-      <button slot="ar-button" class="ar-btn" aria-label="View Lady Tara in your space">
+      <button slot="ar-button" class="ar-btn" aria-label="View Tara in your space">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
         </svg>
@@ -152,7 +152,7 @@
     <div id="qr" aria-hidden="true"></div>
     <div>
       <h2>See it in your room</h2>
-      <p>Scan with your phone camera to place Lady Tara in your space at true size, then pinch to make it bigger or smaller.</p>
+      <p>Scan with your phone camera to place Tara in your space, then pinch to make her bigger or smaller.</p>
       <button class="link-btn" id="dlqr" type="button">Download QR code</button>
     </div>
   </section>
@@ -205,7 +205,7 @@
     const src = (img && img.src && img.src.startsWith('data:')) ? img.src : (c ? c.toDataURL('image/png') : null);
     if (!src) return;
     const a = document.createElement('a');
-    a.href = src; a.download = 'lady-tara-ar-qr.png';
+    a.href = src; a.download = 'tara-ar-qr.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
 </script>
