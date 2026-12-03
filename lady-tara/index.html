@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lady Tara — View in Your Space</title>
+<meta name="description" content="Lady Tara, a ceramic sculpture, in 3D and augmented reality. Place it in your room, walk around it and pinch to resize.">
+<meta property="og:title" content="Lady Tara — View in Your Space">
+<meta property="og:description" content="A ceramic sculpture in augmented reality. Scan, place, walk around it.">
+<meta property="og:image" content="/posters/lady-tara.webp">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/models/lady-tara.glb" as="fetch" type="model/gltf-binary" crossorigin>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --bg: #f3f1ec;
+    --ink: #1f1c18;
+    --muted: #6f685e;
+    --line: #dcd6cb;
+    --leaf: #4f7a3a;
+    --btn: #1f1c18;
+    --btn-ink: #f7f5f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161411; --ink: #eee9df; --muted: #a39b8e; --line: #34302a;
+      --leaf: #8fbf6e; --btn: #eee9df; --btn-ink: #161411;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161411; --ink: #eee9df; --muted: #a39b8e; --line: #34302a;
+    --leaf: #8fbf6e; --btn: #eee9df; --btn-ink: #161411;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 400 15px/1.5 Inter, system-ui, sans-serif;
+    display: flex; flex-direction: column; min-height: 100svh;
+  }
+  header {
+    padding: max(20px, env(safe-area-inset-top)) 20px 0;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  }
+  h1 { font: 500 clamp(30px, 6vw, 44px)/1 "Cormorant Garamond", serif; letter-spacing: 0.01em; }
+  .meta { color: var(--muted); font-size: 13px; text-align: right; }
+  .meta em { font: italic 400 16px "Cormorant Garamond", serif; color: var(--ink); }
+
+  .stage { position: relative; flex: 1; min-height: 420px; display: grid; }
+  model-viewer {
+    width: 100%; height: 100%; min-height: 420px;
+    background: transparent;
+    --poster-color: transparent;
+    --progress-bar-color: var(--leaf);
+    --progress-bar-height: 2px;
+  }
+  .ar-btn {
+    position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+    border: 0; border-radius: 999px; padding: 14px 24px;
+    background: var(--btn); color: var(--btn-ink);
+    font: 500 15px Inter, sans-serif; letter-spacing: 0.01em;
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18); cursor: pointer;
+  }
+  .ar-btn svg { width: 20px; height: 20px; }
+
+  .hint {
+    display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+    padding: 4px 20px 0; color: var(--muted); font-size: 13px;
+  }
+  .hint span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); margin-right: 8px; transform: translateY(-1px); }
+
+  .desktop {
+    display: none; margin: 18px auto 0; padding: 18px 20px;
+    border-top: 1px solid var(--line); width: min(560px, calc(100% - 32px));
+    align-items: center; gap: 20px;
+  }
+  .desktop.show { display: flex; }
+  #qr { background: #fff; padding: 10px; border-radius: 8px; flex: none; line-height: 0; }
+  #qr img, #qr canvas { width: 132px; height: 132px; }
+  .desktop h2 { font: 500 22px/1.15 "Cormorant Garamond", serif; margin-bottom: 6px; }
+  .desktop p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .link-btn {
+    background: none; border: 1px solid var(--line); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font: 500 13px Inter, sans-serif; cursor: pointer;
+  }
+  .note { color: var(--muted); font-size: 13px; text-align: center; padding: 8px 20px 0; min-height: 1.5em; }
+
+  footer {
+    padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+    color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  @media (max-width: 520px) {
+    .desktop.show { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Lady Tara</h1>
+    <div class="meta"><em>Ceramic sculpture</em><br>35 × 23 × 22 cm</div>
+  </header>
+
+  <div class="stage">
+    <!--
+      ar-scale="auto"  -> visitors can pinch to resize in AR (iPhone + Android)
+      autoplay         -> the leaf animation runs in 3D and in AR
+      ios-src          -> animated USDZ for iPhone/iPad (AR Quick Look)
+    -->
+    <model-viewer id="mv"
+      src="/models/lady-tara.glb"
+      ios-src="/models/lady-tara.usdz"
+      poster="/posters/lady-tara.webp"
+      alt="Lady Tara, a dark-glazed ceramic head with braided hair and green glazed leaves, with five leaves drifting around it"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto"
+      ar-placement="floor"
+      camera-controls
+      touch-action="pan-y"
+      autoplay
+      animation-name="LeavesDrift"
+      camera-orbit="0deg 78deg 105%"
+      min-camera-orbit="auto 20deg auto"
+      max-camera-orbit="auto 100deg auto"
+      environment-image="neutral"
+      exposure="1.05"
+      shadow-intensity="1"
+      shadow-softness="0.9"
+      interaction-prompt="none"
+      loading="eager">
+      <button slot="ar-button" class="ar-btn" aria-label="View Lady Tara in your space">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+        </svg>
+        View in your space
+      </button>
+    </model-viewer>
+  </div>
+
+  <div class="hint" id="hint">
+    <span>Place it on the floor or a table</span>
+    <span>Pinch to resize</span>
+    <span>Walk around it</span>
+  </div>
+  <p class="note" id="note" role="status"></p>
+
+  <section class="desktop" id="desktop" aria-label="Open on your phone">
+    <div id="qr" aria-hidden="true"></div>
+    <div>
+      <h2>See it in your room</h2>
+      <p>Scan with your phone camera to place Lady Tara in your space at true size, then pinch to make it bigger or smaller.</p>
+      <button class="link-btn" id="dlqr" type="button">Download QR code</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>Drag to rotate · Scroll or pinch to zoom</span>
+    <span>3D scan of the original work</span>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const mv = document.getElementById('mv');
+  const note = document.getElementById('note');
+  const desktop = document.getElementById('desktop');
+  const pageUrl = location.href.split('#')[0];
+
+  // Keep the leaves moving after the model loads (some browsers pause autoplay)
+  mv.addEventListener('load', () => { try { mv.play({ repetitions: Infinity }); } catch (e) {} });
+
+  mv.addEventListener('ar-status', (e) => {
+    if (e.detail.status === 'failed') {
+      note.textContent = 'AR could not start on this device. You can still explore the sculpture in 3D above.';
+    }
+  });
+
+  // Desktop / non-AR devices: show a QR code that opens this exact page on a phone
+  function showQrIfNeeded() {
+    if (mv.canActivateAR) return;
+    const isTouch = matchMedia('(pointer: coarse)').matches;
+    if (isTouch) {
+      note.textContent = 'This device doesn’t support AR, but you can rotate and zoom the sculpture in 3D.';
+      return;
+    }
+    desktop.classList.add('show');
+    try {
+      new QRCode(document.getElementById('qr'), {
+        text: pageUrl, width: 512, height: 512,
+        colorDark: '#1f1c18', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (e) { desktop.classList.remove('show'); }
+  }
+  // canActivateAR is settled once the element has upgraded and loaded
+  customElements.whenDefined('model-viewer').then(() => {
+    if (mv.loaded) showQrIfNeeded(); else mv.addEventListener('load', showQrIfNeeded, { once: true });
+  });
+
+  document.getElementById('dlqr').addEventListener('click', () => {
+    const c = document.querySelector('#qr canvas');
+    const img = document.querySelector('#qr img');
+    const src = (img && img.src && img.src.startsWith('data:')) ? img.src : (c ? c.toDataURL('image/png') : null);
+    if (!src) return;
+    const a = document.createElement('a');
+    a.href = src; a.download = 'lady-tara-ar-qr.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+</script>
+</body>
+</html>

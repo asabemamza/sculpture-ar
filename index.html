@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sculptures in AR</title>
+<meta name="description" content="Ceramic sculptures in 3D and augmented reality. Choose a piece and place it in your space.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f3f1ec; --ink:#1f1c18; --muted:#6f685e; --line:#dcd6cb; --card:#ebe8e1; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#161411; --ink:#eee9df; --muted:#a39b8e; --line:#34302a; --card:#201d19; }
+  }
+  :root[data-theme="dark"] { --bg:#161411; --ink:#eee9df; --muted:#a39b8e; --line:#34302a; --card:#201d19; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:400 15px/1.5 Inter, system-ui, sans-serif; }
+  header { padding:40px 20px 24px; max-width:1100px; margin:0 auto; border-bottom:1px solid var(--line); }
+  h1 { font:500 clamp(34px,7vw,56px)/1 "Cormorant Garamond", serif; }
+  header p { color:var(--muted); margin-top:10px; max-width:46ch; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 60px;
+         display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:24px; }
+  a.card { color:inherit; text-decoration:none; display:block; }
+  .img { aspect-ratio:4/5; background:var(--card); border-radius:6px; overflow:hidden; display:grid; place-items:center; }
+  .img img { width:100%; height:100%; object-fit:contain; transition:transform .4s ease; }
+  a.card:hover .img img { transform:scale(1.03); }
+  .card h2 { font:500 24px/1.2 "Cormorant Garamond", serif; margin-top:12px; }
+  .card span { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Sculptures in AR</h1>
+    <p>Choose a piece, then tap “View in your space” on your phone to place it in your room.</p>
+  </header>
+  <main>
+    <a class="card" href="/lady-tara">
+      <div class="img"><img src="/posters/lady-tara.webp" alt="Lady Tara, ceramic sculpture" loading="lazy"></div>
+      <h2>Lady Tara</h2>
+      <span>Ceramic sculpture · 35 cm</span>
+    </a>
+    <!-- Add the next sculptures here, one card each -->
+  </main>
+</body>
+</html>
