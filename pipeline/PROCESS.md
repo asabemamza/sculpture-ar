@@ -57,3 +57,8 @@ Made on the "Tara AR Postcard" design canvas. Layout set by the artist:
 - Floating leaves: recoloured to Gooma's sage green; motion is its own: **tilted orbits**, like leaves
   caught in an updraft, rising up one side past the crown and drifting down the other.
 - Build: `pipeline/gooma/build_gooma.py`. Page `/gooma`, domain `gooma-sculpture.vercel.app`.
+
+## Placement fix (all pieces)
+The iPhone file must state its bounding box (`extent` on each mesh and on the SkelRoot, plus `extentsHint`),
+or Quick Look guesses the size from the rig and the sculpture starts half sunk into the floor.
+Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` after every build.
