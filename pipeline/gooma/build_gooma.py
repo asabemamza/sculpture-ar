@@ -94,7 +94,7 @@ for li, tris in enumerate(leaves_tris):
     lift = np.cross(tipdir, n_avg); lift /= np.linalg.norm(lift)   # rotating tip toward +normal
     length = (s1 - s0)
     JOINTS.append(dict(pivot=pivot, lift=lift, sway=n_avg, length=length,
-                       amp=min(math.radians(rng.uniform(12.0, 15.0)), 0.0105 / (1.25 * max(length, 0.02))),
+                       amp=min(math.radians(rng.uniform(19.0, 23.0)), 0.0175 / (1.25 * max(length, 0.02))),
                        f=int(rng.integers(2, 4)), ph=rng.uniform(0, TAU)))
 
 # each vertex follows at most one leaf joint (the strongest)
@@ -119,7 +119,7 @@ def qrot(q, v):
 for jd in JOINTS:
     lift_ang = jd['amp'] * (0.5 + 0.5 * np.sin(TAU * jd['f'] * T + jd['ph'])) \
                + 0.25 * jd['amp'] * (0.5 + 0.5 * np.sin(TAU * (jd['f'] * 2 + 1) * T + jd['ph'] * 1.7))
-    sway_ang = math.radians(3.0) * np.sin(TAU * (jd['f'] - 1 if jd['f'] > 1 else 1) * T + jd['ph'] * 0.6)
+    sway_ang = math.radians(4.5) * np.sin(TAU * (jd['f'] - 1 if jd['f'] > 1 else 1) * T + jd['ph'] * 0.6)
     q = qmul(qaxis(jd['lift'], lift_ang), qaxis(jd['sway'], sway_ang))
     q[-1] = q[0]
     jd['quat'] = q
@@ -218,6 +218,7 @@ def leaf_motion(lf):
     return pos, q
 
 tree = cKDTree(SP)
+SKF = {k: skin_frame(k) for k in range(0, NK, 3)}
 for lf in LEAVES:
     P_, N_, UV_, I_, _ = build_leaf(TEX[lf['tex']], lf['L'], seed=int(lf['ph'] * 10))
     lf['mesh'] = (P_, N_, UV_, I_)
@@ -229,6 +230,8 @@ for lf in LEAVES:
         if dmin >= 0.016: break
         lf['gap'] += 0.0015
     lf['pos'], lf['quat'], lf['wp'], lf['clear'] = pos, q, wp, dmin
+    lf['clear_moving'] = min(cKDTree(SKF[k]).query(wp[k])[0].min() for k in range(0, NK, 3))
+    print(f"   {lf['name']}: closest to the moving sculpture leaves {lf['clear_moving']*100:.1f} cm")
     rad = np.hypot(pos[:, 0], pos[:, 2]) - rprof(np.arctan2(pos[:, 0], pos[:, 2]), pos[:, 1])
     print(f"{lf['name']}: closest to sculpture {dmin*100:.1f} cm; distance from silhouette {rad.min()*100:.1f}-{rad.max()*100:.1f} cm")
 pw = 1
@@ -237,7 +240,7 @@ for i in range(len(LEAVES)):
         dd = np.linalg.norm(LEAVES[i]['wp'][:, ::40, None] - LEAVES[k]['wp'][:, None, ::40], axis=-1).min()
         pw = min(pw, dd)
 print(f'closest leaf-to-leaf {pw*100:.1f} cm')
-if min(l['clear'] for l in LEAVES) < 0.015 or pw < 0.006: print('CLEARANCE FAIL'); sys.exit(1)
+if min(l['clear'] for l in LEAVES) < 0.015 or min(l['clear_moving'] for l in LEAVES) < 0.007 or pw < 0.006: print('CLEARANCE FAIL'); sys.exit(1)
 
 # ------------------------------------------------------------ GLB
 bin_out = bytearray(SRCBIN)
