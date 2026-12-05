@@ -61,7 +61,10 @@ def place_rings(RINGS, LEAVES, SP, T, NK, rprof, qmul, qaxis, qrot, min_body=0.0
     if it meets a leaf or an earlier ring. Appends the placed rings to LEAVES."""
     tree = cKDTree(SP)
     for rg in RINGS:
-        rg['mesh'] = ring_mesh(rg['scale'])
+        if 'base_mesh' in rg:   # any other floating object (e.g. a flower lifted from the scan), scaled
+            bp, bn, buv, bi = rg['base_mesh']; rg['mesh'] = (bp * rg['scale'], bn, buv, bi)
+        else:
+            rg['mesh'] = ring_mesh(rg['scale'])
         for attempt in range(80):
             pos, q = ring_motion(rg, T, NK, rprof, qmul, qaxis)
             wp = qrot(q[:, None, :], rg['mesh'][0][None]) + pos[:, None, :]
@@ -71,6 +74,7 @@ def place_rings(RINGS, LEAVES, SP, T, NK, rprof, qmul, qaxis, qrot, min_body=0.0
             if dmin < min_body: rg['gap'] += 0.0015
             else: rg['ph'] += 0.29
         rg.update(pos=pos, quat=q, wp=wp, clear=dmin, clear_moving=dmin)
-        print(f"{rg['name']}: {rg['scale'] * 3.4:.1f} cm across, closest to sculpture {dmin * 100:.1f} cm, "
+        size_cm = (np.ptp(rg['mesh'][0][:, :2], 0).max() * 100) if 'base_mesh' in rg else rg['scale'] * 3.4
+        print(f"{rg['name']}: {size_cm:.1f} cm across, closest to sculpture {dmin * 100:.1f} cm, "
               f"closest to a leaf or ring {near * 100:.1f} cm")
         LEAVES.append(rg)

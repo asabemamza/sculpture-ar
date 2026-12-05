@@ -130,3 +130,10 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 Directly under the AR button, before the hints: `<p class="ar-tip" id="ar-tip">Lost it? Switch to Object and back
 to AR to place it in front of you.</p>` (style `.ar-tip`, muted 12 px, centred). On Android a small script swaps the
 text to "Lost it? Close the AR view and tap “View in your space” again to place it in front of you."
+
+## Uku (9th)
+- Still sculpture, original brightness, Takwas surface standard (8K, flat normals, matte).
+- Rings replaced by three of her own red flowers: the front flower was lifted from the scan
+  (`pipeline/uku/flower.npz`, UVs into her own texture), scaled to 4.0 / 3.2 / 2.5 cm and moved with
+  the same orbit/spin as the rings. `rings.place_rings` now accepts `base_mesh` for any floating object.
+- Flower faces are doubled (reversed) in the USD so the back shows; GLB uses a doubleSided matte material.
