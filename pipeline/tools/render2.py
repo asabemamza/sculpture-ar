@@ -11,7 +11,7 @@ class R:
         self.D = pickle.load(open(data, 'rb')); D = self.D
         self.stex = np.array(Image.open(os.path.join(base, 'scan_tex.jpg')).convert('RGB')).astype(float) / 255
         self.ltex = {k: np.array(Image.open(os.path.join(base, f'leaf_tex_{k}2.png')).convert('RGBA'))
-                     for k in ('a', 'b')}
+                     for k in sorted({str(l['tex']) for l in D['LEAVES']})}
         rng = np.random.default_rng(1)
         self.s_tri, self.s_w = self._samp(D['SP'], D['SI'], density, rng)
         uv = self._interp(D['SUV'], D['SI'], self.s_tri, self.s_w)

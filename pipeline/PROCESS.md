@@ -78,3 +78,6 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Scan 32 × 16 × 15 cm, 4K texture kept. Sculpture still (as chosen for Biyu); 5 floating leaves recoloured to
   Daya's pale sage, gentle wavy circling at five heights. Build: `pipeline/daya/build_daya.py` + `add_extent.py`.
   Page `/daya`, domain `daya-sculpture.vercel.app`.
+- Daya update: a floating glazed mustard ring (her eye motif: thick disc with a round hole, no lid, 3.4 cm across,
+  speckled mustard texture sampled from her glaze) orbits her at mid height while spinning like a slowly turning coin
+  and tipping gently. Added in `build_daya.py` (`ring_mesh`, `ring_motion`), kept clear of her and of the leaves.
