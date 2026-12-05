@@ -88,3 +88,8 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   height (2 spins); small 2.4 cm rides high on a slightly tilted orbit and spins fastest (3 spins).
 - Each sculpture's ring colour and speckle come from its own mustard glaze. `place_rings` keeps them clear of the
   sculpture (1.6 cm+), the leaves and each other, adjusting distance or timing if needed.
+
+## Biyar (5th piece)
+- Scan 29 × 14 × 14 cm, 4K texture kept. Sculpture still; 5 floating leaves (recoloured to her sage) and the
+  three mustard rings (colour from her glaze), same pattern as Biyu. Build: `pipeline/biyar/build_biyar.py` +
+  `add_extent.py`. Page `/biyar`, domain `biyar-sculpture.vercel.app`.
