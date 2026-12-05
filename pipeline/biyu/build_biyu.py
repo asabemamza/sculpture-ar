@@ -82,6 +82,8 @@ for L in np.unique(_tl):
     if len(tt) >= 600 and c[1] < 0.15: PARTS.append(('flame', vs))
     elif abs(c[0]) > 0.05 and c[1] > 0.15: PARTS.append(('hoop', vs))
 print('flames:', sum(k == 'flame' for k, _ in PARTS), ' hoops:', sum(k == 'hoop' for k, _ in PARTS))
+# Biyu v2: the sculpture itself stays completely still; only the floating leaves move
+PARTS = []; leaves_tris = []
 
 rng = np.random.default_rng(7)
 wleaf = np.zeros((len(leaves_tris), NW))
@@ -156,7 +158,7 @@ for kind, vs in PARTS:
 if _extra: wleaf = np.vstack([wleaf] + _extra)
 
 # each vertex follows at most one joint (the strongest)
-best = wleaf.argmax(0); bw = wleaf.max(0)
+best = wleaf.argmax(0) if len(wleaf) else np.zeros(NW, int); bw = wleaf.max(0) if len(wleaf) else np.zeros(NW)
 bw[bw < 0.01] = 0
 VJ = np.where(bw > 0, best + 1, 0)            # joint index per welded vertex (0 = root)
 VW = np.clip(bw, 0, 1)
@@ -193,6 +195,7 @@ for jd in JOINTS:
 def skin_frame(k, P=SP):
     out = P.copy()
     m = vj > 0
+    if not m.any(): return out
     jidx = vj[m] - 1
     Q = np.stack([JOINTS[j]['quat'][k] for j in range(len(JOINTS))])[jidx]
     piv = np.stack([j['pivot'] for j in JOINTS])[jidx]
@@ -480,14 +483,14 @@ def usd_mesh(name, P, N, UV, I, mat, skel=None, indent='        '):
 jnames = ['root'] + [f'root/leaf{i:02d}' for i in range(len(JOINTS))]
 jtok = ', '.join(f'"{n}"' for n in jnames)
 bind = ', '.join([m4((0, 0, 0))] + [m4(jd['pivot'] * S) for jd in JOINTS])
-rotsamples = ', '.join(f'{k}: [{qs((1, 0, 0, 0))}, ' + ', '.join(qs(jd['quat'][k]) for jd in JOINTS) + ']' for k in range(NK))
+rotsamples = ', '.join(f'{k}: [' + ', '.join([qs((1, 0, 0, 0))] + [qs(jd['quat'][k]) for jd in JOINTS]) + ']' for k in range(NK))
 trans = f3(np.vstack([[0, 0, 0]] + [jd['pivot'] * S for jd in JOINTS]))
 scales = ', '.join(['(1, 1, 1)'] * len(jnames))
 
 parts = [f'''#usda 1.0
 (
     customLayerData = {{
-        string creator = "Biyu AR build v1"
+        string creator = "Biyu AR build v2 (still sculpture)"
     }}
     defaultPrim = "Root"
     metersPerUnit = 1

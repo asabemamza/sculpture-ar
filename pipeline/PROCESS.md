@@ -65,7 +65,9 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 
 ## Biyu (3rd piece)
 - Scan 29 × 16 × 12 cm, 4K texture (kept as is).
-- Her own movement: 4 mustard perforated "flames" around her lower body sway from their base, opening outward and
+- Update: the artist chose to keep Biyu's sculpture completely still; only the 5 floating leaves move
+  (`build_biyu.py` sets PARTS and leaves_tris empty). The first animated version is described below for reference.
+- First version: 4 mustard perforated "flames" around her lower body sway from their base, opening outward and
   settling back with a soft flicker; the side ear hoop and the ring chain on the right swing like earrings;
   23 green leaves breathe; 5 floating leaves (recoloured olive) circle in gentle waves (Tara-style).
 - Face rings and the dark zigzag crest stay still on purpose.
