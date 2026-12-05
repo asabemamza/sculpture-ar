@@ -117,3 +117,9 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   Cost: larger files (GLB ~14 MB, USDZ ~24 MB).
 - Takwas brightness: texture darks lifted with a luminance curve (now L^0.64 with a soft highlight roll-off; colour ratios kept),
   highlights almost unchanged; re-encoded as JPEG q93 (7.8 MB).
+
+## Hudu (8th piece), built to the Takwas standard
+- Scan 30 × 16 × 12 cm. Full 8K texture with darks lifted (same curve as Takwas: L^0.64 + highlight roll-off,
+  brightness 0.26 -> 0.40); no smooth normals in GLB, flat normals + matte finish in USDZ. Floating colours sampled
+  from the brightened texture. Still sculpture; 5 floating leaves + 3 small rings (3.4 / 2.7 / 2.0 cm).
+  Build: `pipeline/hudu/build_hudu.py` + `add_extent.py`. Page `/hudu`, domain `hudu-sculpture.vercel.app`.
