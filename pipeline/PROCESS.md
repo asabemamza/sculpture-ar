@@ -138,3 +138,11 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   the same orbit/spin as the rings. `rings.place_rings` now accepts `base_mesh` for any floating object.
 - Build: `pipeline/uku/build_uku.py` + `add_extent.py ... Uku 0.06`. Page `/uku`, domain `uku-sculpture.vercel.app`.
 - Flower faces are doubled (reversed) in the USD so the back shows; GLB uses a doubleSided matte material.
+
+## Bakwai (10th)
+- Still sculpture, original brightness, Takwas surface standard. Same floating pieces as Uku: Uku's leaves
+  (`uleaf_a/b.png`) and Uku's red flower at 4.0 / 3.2 / 2.5 cm.
+- The flower's 18 texture patches were cut out of Uku's 8K atlas and packed into `pipeline/bakwai/flower_tex.jpg`
+  (2048 px, 0.36 MB, pixel-identical), with UVs remapped in `pipeline/bakwai/flower.npz`. Reuse these two files
+  to put the flower on any sculpture without carrying Uku's texture.
+- Build: `pipeline/bakwai/build_bakwai.py` + `add_extent.py ... Bakwai 0.06`. Page `/bakwai`, domain `bakwai-sculpture.vercel.app`.
