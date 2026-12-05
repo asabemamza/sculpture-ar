@@ -115,5 +115,5 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   (viewers then shade it crisply, like the original); in the USDZ write flat per-face normals and a fully matte
   finish (roughness 1.0, as the original glTF). Smooth normals, glossier finish and 4K textures made the surface muddy.
   Cost: larger files (GLB ~14 MB, USDZ ~24 MB).
-- Takwas brightness: texture darks lifted with a luminance curve (L^0.8, colour ratios kept), mean brightness +28%,
+- Takwas brightness: texture darks lifted with a luminance curve (now L^0.64 with a soft highlight roll-off; colour ratios kept),
   highlights almost unchanged; re-encoded as JPEG q93 (7.8 MB).
