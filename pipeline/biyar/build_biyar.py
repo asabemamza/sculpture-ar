@@ -304,7 +304,7 @@ for lf in LEAVES:
 # ------------------------------------------------------------ floating mustard rings (her eye motif)
 from rings import place_rings
 RINGS = [   # large circles low one way, medium at mid height the other way, small rides high and quicker
-    dict(name='Ring_Large',  scale=1.30, tex='r', H=0.085, A=0.010, dir=-1, ph=0.8, gap=0.030, spins=1, bob=1),
+    dict(name='Ring_Large',  scale=1.15, tex='r', H=0.085, A=0.010, dir=-1, ph=0.8, gap=0.030, spins=1, bob=1),
     dict(name='Ring_Medium', scale=1.00, tex='r', H=0.150, A=0.018, dir=+1, ph=3.0, gap=0.028, spins=2),
     dict(name='Ring_Small',  scale=0.70, tex='r', H=0.222, A=0.012, dir=+1, ph=5.2, gap=0.026, spins=3, incl=0.020, incl_ph=1.0),
 ]

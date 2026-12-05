@@ -91,5 +91,5 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 
 ## Biyar (5th piece)
 - Scan 29 × 14 × 14 cm, 4K texture kept. Sculpture still; 5 floating leaves (recoloured to her sage) and the
-  three mustard rings (colour from her glaze), same pattern as Biyu. Build: `pipeline/biyar/build_biyar.py` +
+  three mustard rings (colour from her glaze), same pattern as Biyu; her bottom ring is a little smaller (3.9 cm). Build: `pipeline/biyar/build_biyar.py` +
   `add_extent.py`. Page `/biyar`, domain `biyar-sculpture.vercel.app`.
