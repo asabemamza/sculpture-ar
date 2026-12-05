@@ -136,4 +136,5 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
 - Rings replaced by three of her own red flowers: the front flower was lifted from the scan
   (`pipeline/uku/flower.npz`, UVs into her own texture), scaled to 4.0 / 3.2 / 2.5 cm and moved with
   the same orbit/spin as the rings. `rings.place_rings` now accepts `base_mesh` for any floating object.
+- Build: `pipeline/uku/build_uku.py` + `add_extent.py ... Uku 0.06`. Page `/uku`, domain `uku-sculpture.vercel.app`.
 - Flower faces are doubled (reversed) in the USD so the back shows; GLB uses a doubleSided matte material.
