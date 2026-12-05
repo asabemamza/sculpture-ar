@@ -103,3 +103,6 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Shida option B (for comparison, page `/shida-b`, not in the gallery): the dark branches at her mouth split into
   6 tendrils that slowly curl and uncurl from where they leave her mouth; the twig on her back sways gently;
   5 floating leaves and 3 mustard rings as on Biyar. Build: `pipeline/shida/build_shida_b.py`.
+- **Shida final**: the artist chose a completely still sculpture with 5 floating leaves and 3 mustard rings (same
+  paths as option B). `/shida` now serves this; the leaf-breath and option B versions are kept only as build scripts
+  (`build_shida.py`, `build_shida_b.py`); the `/shida-b` page was removed. Build: `pipeline/shida/build_shida_final.py`.
