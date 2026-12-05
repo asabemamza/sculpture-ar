@@ -106,3 +106,8 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - **Shida final**: the artist chose a completely still sculpture with 5 floating leaves and 3 mustard rings (same
   paths as option B). `/shida` now serves this; the leaf-breath and option B versions are kept only as build scripts
   (`build_shida.py`, `build_shida_b.py`); the `/shida-b` page was removed. Build: `pipeline/shida/build_shida_final.py`.
+
+## Takwas (7th piece)
+- Scan 31 × 13 × 12 cm; 8K texture reduced to 4K. Sculpture still; 5 floating leaves (her sage) and 3 mustard rings
+  kept small at the artist's request: 3.4 / 2.7 / 2.0 cm across. Build: `pipeline/takwas/build_takwas.py` +
+  `add_extent.py`. Page `/takwas`, domain `takwas-sculpture.vercel.app`.
