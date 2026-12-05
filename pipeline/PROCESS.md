@@ -123,3 +123,5 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   brightness 0.26 -> 0.40); no smooth normals in GLB, flat normals + matte finish in USDZ. Floating colours sampled
   from the brightened texture. Still sculpture; 5 floating leaves + 3 small rings (3.4 / 2.7 / 2.0 cm).
   Build: `pipeline/hudu/build_hudu.py` + `add_extent.py`. Page `/hudu`, domain `hudu-sculpture.vercel.app`.
+- Hudu update: brightening reverted at the artist's request; she uses her original scan texture untouched
+  (crisp shading and matte finish kept); floating colours re-sampled from the original texture.

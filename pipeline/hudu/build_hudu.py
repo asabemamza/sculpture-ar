@@ -11,7 +11,7 @@ sys.path.insert(0, '/home/claude/ar/tools')
 from seg import segment
 from leaf3d import build_leaf
 
-SRC = 'hudu_src_bright.glb'   # full 8K texture, darker tones gently lifted
+SRC = 'hudu_src.glb'   # original scan, original brightness   # full 8K texture, darker tones gently lifted
 FPS, SECS = 30, 12
 S = 4.0   # AR display scale: the sculpture opens at 4x life size (about 1.4 m tall)
 NK = FPS * SECS + 1
@@ -39,7 +39,7 @@ SUV = acc(prim['attributes']['TEXCOORD_0']).astype(np.float64)
 SI = acc(prim['indices']).astype(np.int64).reshape(-1, 3)
 NV = len(SP)
 
-leaves_tris, weld, Minc = segment(SP, SUV, SI, 'hudu_tex_bright.jpg')
+leaves_tris, weld, Minc = segment(SP, SUV, SI, 'hudu_tex_raw.jpg')
 NW = weld.max() + 1
 fn = np.cross(SP[SI[:, 1]] - SP[SI[:, 0]], SP[SI[:, 2]] - SP[SI[:, 0]])
 accn = np.zeros((NW, 3))
@@ -61,7 +61,7 @@ def smoothstep(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 from scipy.sparse.csgraph import connected_components as _cc
-_hsv = np.array(Image.open('hudu_tex_bright.jpg').convert('RGB').convert('HSV')).astype(float); _H, _W = _hsv.shape[:2]
+_hsv = np.array(Image.open('hudu_tex_raw.jpg').convert('RGB').convert('HSV')).astype(float); _H, _W = _hsv.shape[:2]
 def _must(uv):
     c = _hsv[np.clip((uv[:, 1] * _H).astype(int), 0, _H - 1), np.clip((uv[:, 0] * _W).astype(int), 0, _W - 1)]
     h, s_, v = c[:, 0] * 360 / 255, c[:, 1] / 255, c[:, 2] / 255
@@ -85,7 +85,7 @@ print('flames:', sum(k == 'flame' for k, _ in PARTS), ' hoops:', sum(k == 'hoop'
 # (branch/twig rig from Shida option B; disabled below)
 PARTS = []; leaves_tris = []
 from scipy.cluster.vq import kmeans2 as _km
-_hv = np.array(Image.open('hudu_tex_bright.jpg').convert('RGB').convert('HSV')).astype(float)
+_hv = np.array(Image.open('hudu_tex_raw.jpg').convert('RGB').convert('HSV')).astype(float)
 def _dark(uv):
     c = _hv[np.clip((uv[:, 1] * _H).astype(int), 0, _H - 1), np.clip((uv[:, 0] * _W).astype(int), 0, _W - 1)]
     return c[:, 2] / 255 < 0.28
@@ -661,7 +661,7 @@ def usdz_write(path, files):
             zi.extra = struct.pack('<HH', 0x1986, padn) + b'\0' * padn
             z.writestr(zi, data)
 usdz_write('hudu.usdz', [('hudu.usda', usda),
-                              ('textures/hudu.jpg', open('hudu_tex_bright.jpg', 'rb').read()),
+                              ('textures/hudu.jpg', open('hudu_tex_raw.jpg', 'rb').read()),
                               ('textures/leaf_a.png', open(TEX['a'], 'rb').read()),
                               ('textures/leaf_b.png', open(TEX['b'], 'rb').read()),
                               ('textures/ring.png', open(TEX['r'], 'rb').read())])
