@@ -55,8 +55,9 @@ class R:
         SPk = self.skinned(k)
         pts = [self._interp(SPk, D['SI'], self.s_tri, self.s_w)]; nrm = [self.SNs]; col = [self.SC]
         for lf, (p, n, c) in zip(D['LEAVES'], self.leaf):
-            q = lf['quat'][k]; t = lf['pos'][k]
-            pts.append(qrot(q, p) + t); nrm.append(qrot(q, n)); col.append(c)
+            q = lf['quat'][k]; t = lf['pos'][k]; sc = lf['scale'][k] if 'scale' in lf else 1.0
+            if sc < 0.01: continue
+            pts.append(qrot(q, p * sc) + t); nrm.append(qrot(q, n)); col.append(c)
         P = np.concatenate(pts); N = np.concatenate(nrm); C = np.concatenate(col)
         a = math.radians(az)
         tg = np.array([0, ty, 0]) if tgt is None else np.asarray(tgt)

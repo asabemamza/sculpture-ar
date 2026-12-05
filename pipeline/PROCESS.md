@@ -93,3 +93,10 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Scan 29 × 14 × 14 cm, 4K texture kept. Sculpture still; 5 floating leaves (recoloured to her sage) and the
   three mustard rings (colour from her glaze), same pattern as Biyu; her bottom ring is a little smaller (3.9 cm). Build: `pipeline/biyar/build_biyar.py` +
   `add_extent.py`. Page `/biyar`, domain `biyar-sculpture.vercel.app`.
+
+## Shida (6th piece)
+- Scan 30 × 16 × 15 cm, 4K texture kept. Sculpture still. Her own movement: **a breath of leaves**: small leaves
+  (3.6-4.4 cm, her sage) appear at her lips, grow as they drift out, turn aside quickly so her face stays clear,
+  rise up around her head and shrink away. 4 leaf nodes x 2 lives per 12 s loop = a new leaf every 1.5 s.
+- Uses node scale animation (glTF `scale` channel, USD `xformOp:scale` time samples). No circling leaves or rings.
+- Build: `pipeline/shida/build_shida.py` + `add_extent.py`. Page `/shida`, domain `shida-sculpture.vercel.app`.
