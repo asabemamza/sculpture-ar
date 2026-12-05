@@ -43,6 +43,7 @@ class R:
 
     def skinned(self, k):
         D = self.D; P = D['SP'].copy(); vj, vw = D['vj'], D['vw']; m = vj > 0
+        if not m.any(): return P
         jl = vj[m] - 1
         Q = np.stack([j['quat'][k] for j in D['JOINTS']])[jl]
         piv = np.stack([j['pivot'] for j in D['JOINTS']])[jl]

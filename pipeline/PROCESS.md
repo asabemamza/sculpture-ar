@@ -73,3 +73,8 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Face rings and the dark zigzag crest stay still on purpose.
 - Mustard pieces are found by colour (hue 25-55, saturated) and claimed before the leaves.
 - Build: `pipeline/biyu/build_biyu.py`, then `add_extent.py`. Page `/biyu`, domain `biyu-sculpture.vercel.app`.
+
+## Daya (4th piece)
+- Scan 32 × 16 × 15 cm, 4K texture kept. Sculpture still (as chosen for Biyu); 5 floating leaves recoloured to
+  Daya's pale sage, gentle wavy circling at five heights. Build: `pipeline/daya/build_daya.py` + `add_extent.py`.
+  Page `/daya`, domain `daya-sculpture.vercel.app`.
