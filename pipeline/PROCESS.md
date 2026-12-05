@@ -146,3 +146,11 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   (2048 px, 0.36 MB, pixel-identical), with UVs remapped in `pipeline/bakwai/flower.npz`. Reuse these two files
   to put the flower on any sculpture without carrying Uku's texture.
 - Build: `pipeline/bakwai/build_bakwai.py` + `add_extent.py ... Bakwai 0.06`. Page `/bakwai`, domain `bakwai-sculpture.vercel.app`.
+
+## Facing the visitor at placement (Dec 2026)
+- All 10 model files already face +Z (the front for glTF, Scene Viewer and Quick Look); checked with front/side/back renders.
+- Pages: every page snaps the 3D view back to face-on (`faceFront`) when the AR button is pressed, so browser AR
+  (Android WebXR) places her facing the visitor rather than whichever side was last shown.
+- iPhone: `tools/face_viewer.py in.usdz out.usdz` (run after add_extent) wraps the scene in one `Content` group and adds a
+  Quick Look behaviour: on scene start, LookAtCamera (vertical axis only, 0.6 s) turns her front to the camera, then stops.
+  Being tested first on `/bakwai-test` (models/bakwai-face.usdz) before rolling out to all 10.

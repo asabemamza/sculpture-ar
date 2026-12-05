@@ -167,6 +167,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   const mv = document.getElementById('mv');
+  // Always start AR from her front: snap the 3D view back to face-on just before AR opens,
+  // so browser AR places her facing the visitor rather than whichever side they last turned to.
+  const faceFront = () => { mv.cameraOrbit = '0deg 78deg 105%'; mv.jumpCameraToGoal(); };
+  const arBtn = mv.querySelector('[slot="ar-button"]');
+  if (arBtn) { arBtn.addEventListener('pointerdown', faceFront, true); arBtn.addEventListener('click', faceFront, true); }
   // Android has no Object/AR switch, so word the tip for it
   if (/Android/i.test(navigator.userAgent)) {
     document.getElementById('ar-tip').textContent = 'Lost it? Close the AR view and tap “View in your space” again to place it in front of you.';
