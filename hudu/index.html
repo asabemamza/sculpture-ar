@@ -67,6 +67,7 @@
   }
   .ar-btn svg { width: 20px; height: 20px; }
 
+  .ar-tip { margin: 10px 20px 0; text-align: center; color: var(--muted); font-size: 12px; }
   .hint {
     display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
     padding: 4px 20px 0; color: var(--muted); font-size: 13px;
@@ -141,6 +142,7 @@
     </model-viewer>
   </div>
 
+  <p class="ar-tip" id="ar-tip">Lost it? Switch to Object and back to AR to place it in front of you.</p>
   <div class="hint" id="hint">
     <span>Place it on the floor or a table</span>
     <span>Pinch to resize</span>
@@ -165,6 +167,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   const mv = document.getElementById('mv');
+  // Android has no Object/AR switch, so word the tip for it
+  if (/Android/i.test(navigator.userAgent)) {
+    document.getElementById('ar-tip').textContent = 'Lost it? Close the AR view and tap “View in your space” again to place it in front of you.';
+  }
   const note = document.getElementById('note');
   const desktop = document.getElementById('desktop');
   const pageUrl = location.href.split('#')[0];

@@ -125,3 +125,8 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   Build: `pipeline/hudu/build_hudu.py` + `add_extent.py`. Page `/hudu`, domain `hudu-sculpture.vercel.app`.
 - Hudu update: brightening reverted at the artist's request; she uses her original scan texture untouched
   (crisp shading and matte finish kept); floating colours re-sampled from the original texture.
+
+## Page tip (every sculpture, including future ones)
+Directly under the AR button, before the hints: `<p class="ar-tip" id="ar-tip">Lost it? Switch to Object and back
+to AR to place it in front of you.</p>` (style `.ar-tip`, muted 12 px, centred). On Android a small script swaps the
+text to "Lost it? Close the AR view and tap “View in your space” again to place it in front of you."
