@@ -100,3 +100,6 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
   rise up around her head and shrink away. 4 leaf nodes x 2 lives per 12 s loop = a new leaf every 1.5 s.
 - Uses node scale animation (glTF `scale` channel, USD `xformOp:scale` time samples). No circling leaves or rings.
 - Build: `pipeline/shida/build_shida.py` + `add_extent.py`. Page `/shida`, domain `shida-sculpture.vercel.app`.
+- Shida option B (for comparison, page `/shida-b`, not in the gallery): the dark branches at her mouth split into
+  6 tendrils that slowly curl and uncurl from where they leave her mouth; the twig on her back sways gently;
+  5 floating leaves and 3 mustard rings as on Biyar. Build: `pipeline/shida/build_shida_b.py`.
