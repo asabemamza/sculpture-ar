@@ -62,3 +62,12 @@ Made on the "Tara AR Postcard" design canvas. Layout set by the artist:
 The iPhone file must state its bounding box (`extent` on each mesh and on the SkelRoot, plus `extentsHint`),
 or Quick Look guesses the size from the rig and the sculpture starts half sunk into the floor.
 Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` after every build.
+
+## Biyu (3rd piece)
+- Scan 29 × 16 × 12 cm, 4K texture (kept as is).
+- Her own movement: 4 mustard perforated "flames" around her lower body sway from their base, opening outward and
+  settling back with a soft flicker; the side ear hoop and the ring chain on the right swing like earrings;
+  23 green leaves breathe; 5 floating leaves (recoloured olive) circle in gentle waves (Tara-style).
+- Face rings and the dark zigzag crest stay still on purpose.
+- Mustard pieces are found by colour (hue 25-55, saturated) and claimed before the leaves.
+- Build: `pipeline/biyu/build_biyu.py`, then `add_extent.py`. Page `/biyu`, domain `biyu-sculpture.vercel.app`.
