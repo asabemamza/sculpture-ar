@@ -111,3 +111,7 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Scan 31 × 13 × 12 cm; 8K texture reduced to 4K. Sculpture still; 5 floating leaves (her sage) and 3 mustard rings
   kept small at the artist's request: 3.4 / 2.7 / 2.0 cm across. Build: `pipeline/takwas/build_takwas.py` +
   `add_extent.py`. Page `/takwas`, domain `takwas-sculpture.vercel.app`.
+- Takwas update (surface quality): use the scan's full 8K texture untouched; add NO smooth normals to the GLB
+  (viewers then shade it crisply, like the original); in the USDZ write flat per-face normals and a fully matte
+  finish (roughness 1.0, as the original glTF). Smooth normals, glossier finish and 4K textures made the surface muddy.
+  Cost: larger files (GLB ~14 MB, USDZ ~24 MB).

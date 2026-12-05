@@ -11,7 +11,7 @@ sys.path.insert(0, '/home/claude/ar/tools')
 from seg import segment
 from leaf3d import build_leaf
 
-SRC = 'takwas_src4k.glb'
+SRC = 'takwas_src.glb'   # full 8K texture, as scanned
 FPS, SECS = 30, 12
 S = 4.0   # AR display scale: the sculpture opens at 4x life size (about 1.4 m tall)
 NK = FPS * SECS + 1
@@ -39,7 +39,7 @@ SUV = acc(prim['attributes']['TEXCOORD_0']).astype(np.float64)
 SI = acc(prim['indices']).astype(np.int64).reshape(-1, 3)
 NV = len(SP)
 
-leaves_tris, weld, Minc = segment(SP, SUV, SI, 'takwas_tex.jpg')
+leaves_tris, weld, Minc = segment(SP, SUV, SI, 'takwas_tex_raw.jpg')
 NW = weld.max() + 1
 fn = np.cross(SP[SI[:, 1]] - SP[SI[:, 0]], SP[SI[:, 2]] - SP[SI[:, 0]])
 accn = np.zeros((NW, 3))
@@ -61,7 +61,7 @@ def smoothstep(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 from scipy.sparse.csgraph import connected_components as _cc
-_hsv = np.array(Image.open('takwas_tex.jpg').convert('RGB').convert('HSV')).astype(float); _H, _W = _hsv.shape[:2]
+_hsv = np.array(Image.open('takwas_tex_raw.jpg').convert('RGB').convert('HSV')).astype(float); _H, _W = _hsv.shape[:2]
 def _must(uv):
     c = _hsv[np.clip((uv[:, 1] * _H).astype(int), 0, _H - 1), np.clip((uv[:, 0] * _W).astype(int), 0, _W - 1)]
     h, s_, v = c[:, 0] * 360 / 255, c[:, 1] / 255, c[:, 2] / 255
@@ -85,7 +85,7 @@ print('flames:', sum(k == 'flame' for k, _ in PARTS), ' hoops:', sum(k == 'hoop'
 # (branch/twig rig from Shida option B; disabled below)
 PARTS = []; leaves_tris = []
 from scipy.cluster.vq import kmeans2 as _km
-_hv = np.array(Image.open('takwas_tex.jpg').convert('RGB').convert('HSV')).astype(float)
+_hv = np.array(Image.open('takwas_tex_raw.jpg').convert('RGB').convert('HSV')).astype(float)
 def _dark(uv):
     c = _hv[np.clip((uv[:, 1] * _H).astype(int), 0, _H - 1), np.clip((uv[:, 0] * _W).astype(int), 0, _W - 1)]
     return c[:, 2] / 255 < 0.28
@@ -405,7 +405,7 @@ def add_acc(arr, ctype, typ, target=None, minmax=False):
     J['accessors'].append(a); return len(J['accessors']) - 1
 
 prim['attributes']['POSITION'] = add_acc((SP * S).astype(np.float32), 5126, 'VEC3', 34962, True)
-prim['attributes']['NORMAL'] = add_acc(SN.astype(np.float32), 5126, 'VEC3', 34962)
+# no smooth normals: viewers shade the scan crisply, exactly as the original file
 jidx4 = np.zeros((NV, 4), np.uint16); jidx4[:, 1] = vj
 wts4 = np.zeros((NV, 4), np.float32); wts4[:, 0] = 1 - vw; wts4[:, 1] = vw
 wts4[vj == 0, 1] = 0; wts4[vj == 0, 0] = 1
@@ -491,7 +491,7 @@ def material(name, tex_path, leaf):
                  f'                float inputs:roughness = 0.48\n')
     else:
         extra = ('                float inputs:metallic = 0\n'
-                 '                float inputs:roughness = 0.6\n'
+                 '                float inputs:roughness = 1.0\n'
                  '                int inputs:useSpecularWorkflow = 0\n')
     return f'''
         def Material "{name}"
@@ -523,7 +523,12 @@ def material(name, tex_path, leaf):
             }}
         }}'''
 
-def usd_mesh(name, P, N, UV, I, mat, skel=None, indent='        '):
+def usd_mesh(name, P, N, UV, I, mat, skel=None, indent='        ', flat=False):
+    if flat:
+        fn_ = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); fn_ /= np.maximum(np.linalg.norm(fn_, axis=1, keepdims=True), 1e-12)
+        fnorm = ', '.join(f'({x:.2f}, {y:.2f}, {z:.2f})' for x, y, z in np.repeat(fn_, 3, axis=0)); ninterp = 'faceVarying'
+    else:
+        fnorm = f3(N); ninterp = 'vertex'
     st = np.stack([UV[:, 0], 1 - UV[:, 1]], 1)
     schemas = '"SkelBindingAPI", "MaterialBindingAPI"' if skel else '"MaterialBindingAPI"'
     sk = ''
@@ -549,8 +554,8 @@ def usd_mesh(name, P, N, UV, I, mat, skel=None, indent='        '):
             int[] faceVertexCounts = [{ints([3] * len(I))}]
             int[] faceVertexIndices = [{ints(I.ravel())}]
             rel material:binding = </Root/Materials/{mat}>
-            normal3f[] normals = [{f3(N)}] (
-                interpolation = "vertex"
+            normal3f[] normals = [{fnorm}] (
+                interpolation = "{ninterp}"
             )
             point3f[] points = [{f3(P)}]
             texCoord2f[] primvars:st = [{f2(st)}] (
@@ -626,7 +631,7 @@ def Xform "Root"
                 half3[] scales = [{scales}]
             }}
         }}''',
-    usd_mesh('Geometry', SP * S, SN, SUV, SI, 'Takwas_Glaze', skel='/Root/Scenes/Scene/Takwas/Skel'),
+    usd_mesh('Geometry', SP * S, SN, SUV, SI, 'Takwas_Glaze', skel='/Root/Scenes/Scene/Takwas/Skel', flat=True),
     '''
     }
 ''']
@@ -656,7 +661,7 @@ def usdz_write(path, files):
             zi.extra = struct.pack('<HH', 0x1986, padn) + b'\0' * padn
             z.writestr(zi, data)
 usdz_write('takwas.usdz', [('takwas.usda', usda),
-                              ('textures/takwas.jpg', open('takwas_tex.jpg', 'rb').read()),
+                              ('textures/takwas.jpg', open('takwas_tex_raw.jpg', 'rb').read()),
                               ('textures/leaf_a.png', open(TEX['a'], 'rb').read()),
                               ('textures/leaf_b.png', open(TEX['b'], 'rb').read()),
                               ('textures/ring.png', open(TEX['r'], 'rb').read())])
