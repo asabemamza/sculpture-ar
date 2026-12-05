@@ -81,3 +81,10 @@ Run `python3 pipeline/tools/add_extent.py <in.usdz> <out.usdz> <RootName> 0.06` 
 - Daya update: a floating glazed mustard ring (her eye motif: thick disc with a round hole, no lid, 3.4 cm across,
   speckled mustard texture sampled from her glaze) orbits her at mid height while spinning like a slowly turning coin
   and tipping gently. Added in `build_daya.py` (`ring_mesh`, `ring_motion`), kept clear of her and of the leaves.
+
+## Floating rings (Daya and Biyu)
+- Three glazed mustard rings (the eye motif) in three sizes, made by `pipeline/tools/rings.py`:
+  large 4.4 cm circles low and slow (1 spin per loop) in the opposite direction to the leaves; medium 3.4 cm at mid
+  height (2 spins); small 2.4 cm rides high on a slightly tilted orbit and spins fastest (3 spins).
+- Each sculpture's ring colour and speckle come from its own mustard glaze. `place_rings` keeps them clear of the
+  sculpture (1.6 cm+), the leaves and each other, adjusting distance or timing if needed.

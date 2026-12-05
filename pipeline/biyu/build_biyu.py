@@ -236,7 +236,7 @@ def leaf_mesh(L, aspect, nu=9, nv=13):
     N /= np.linalg.norm(N, axis=1, keepdims=True)
     return P, N, UV, I
 
-TEX = {'a': 'bleaf_a.png', 'b': 'bleaf_b.png'}
+TEX = {'a': 'bleaf_a.png', 'b': 'bleaf_b.png', 'r': 'ring_tex.png'}
 ASPECT = {k: Image.open(p).size[0] / Image.open(p).size[1] for k, p in TEX.items()}
 
 # radial silhouette of the sculpture: max radius per (angle, height), widened for leaf size
@@ -301,6 +301,15 @@ for lf in LEAVES:
     print(f"   {lf['name']}: closest to the moving sculpture leaves {lf['clear_moving']*100:.1f} cm")
     rad = np.hypot(pos[:, 0], pos[:, 2]) - rprof(np.arctan2(pos[:, 0], pos[:, 2]), pos[:, 1])
     print(f"{lf['name']}: closest to sculpture {dmin*100:.1f} cm; distance from silhouette {rad.min()*100:.1f}-{rad.max()*100:.1f} cm")
+# ------------------------------------------------------------ floating mustard rings (her eye motif)
+from rings import place_rings
+RINGS = [   # large circles low one way, medium at mid height the other way, small rides high and quicker
+    dict(name='Ring_Large',  scale=1.30, tex='r', H=0.085, A=0.010, dir=-1, ph=0.8, gap=0.030, spins=1, bob=1),
+    dict(name='Ring_Medium', scale=1.00, tex='r', H=0.150, A=0.018, dir=+1, ph=3.0, gap=0.028, spins=2),
+    dict(name='Ring_Small',  scale=0.70, tex='r', H=0.222, A=0.012, dir=+1, ph=5.2, gap=0.026, spins=3, incl=0.020, incl_ph=1.0),
+]
+place_rings(RINGS, LEAVES, SP, T, NK, rprof, qmul, qaxis, qrot)
+
 pw = 1
 for i in range(len(LEAVES)):
     for k in range(i + 1, len(LEAVES)):
@@ -507,6 +516,7 @@ def Xform "Root"
     material('Biyu_Glaze', 'textures/biyu.jpg', False),
     material('GlazedLeaf_a', 'textures/leaf_a.png', True),
     material('GlazedLeaf_b', 'textures/leaf_b.png', True),
+    material('GlazedLeaf_r', 'textures/ring.png', True),
     f'''
     }}
 
@@ -578,7 +588,8 @@ def usdz_write(path, files):
 usdz_write('biyu.usdz', [('biyu.usda', usda),
                               ('textures/biyu.jpg', open('biyu_tex.jpg', 'rb').read()),
                               ('textures/leaf_a.png', open(TEX['a'], 'rb').read()),
-                              ('textures/leaf_b.png', open(TEX['b'], 'rb').read())])
+                              ('textures/leaf_b.png', open(TEX['b'], 'rb').read()),
+                              ('textures/ring.png', open(TEX['r'], 'rb').read())])
 print('USDZ', round(os.path.getsize('biyu.usdz') / 1e6, 2), 'MB')
 
 pickle.dump(dict(JOINTS=[{k: v for k, v in j.items()} for j in JOINTS], vj=vj, vw=vw,
