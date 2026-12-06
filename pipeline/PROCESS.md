@@ -155,3 +155,8 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   it tipped the sculpture onto its side AND stopped all animation (behaviours turn off Quick Look's auto-play).
   Do NOT use. Quick Look has no other setting for the starting angle; the sculpture faces the way the phone
   pointed when the AR camera opened.
+
+## Domain (Dec 2026)
+- Main address for print: **https://ar.asabemamza.com/<name>** (CNAME `ar` → Vercel, set in Wix DNS for asabemamza.com).
+- Print QR codes (SVG) in `pipeline/qr/`, error correction Q, verified by decoding. Print ≥ 2.5 cm wide.
+- The old `<name>-sculpture.vercel.app` addresses still work; new printed material should use ar.asabemamza.com.
