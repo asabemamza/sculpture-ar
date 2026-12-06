@@ -1,3 +1,4 @@
+# NOT IN USE: tested on iPhone Dec 2026, tipped the sculpture on its side and stopped the animation.
 """Make a sculpture USDZ turn to face the viewer when AR Quick Look places it (iPhone / iPad).
 
 Quick Look keeps the model lined up with the direction the phone pointed when the camera opened, so if

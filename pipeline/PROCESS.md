@@ -151,6 +151,7 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
 - All 10 model files already face +Z (the front for glTF, Scene Viewer and Quick Look); checked with front/side/back renders.
 - Pages: every page snaps the 3D view back to face-on (`faceFront`) when the AR button is pressed, so browser AR
   (Android WebXR) places her facing the visitor rather than whichever side was last shown.
-- iPhone: `tools/face_viewer.py in.usdz out.usdz` (run after add_extent) wraps the scene in one `Content` group and adds a
-  Quick Look behaviour: on scene start, LookAtCamera (vertical axis only, 0.6 s) turns her front to the camera, then stops.
-  Being tested first on `/bakwai-test` (models/bakwai-face.usdz) before rolling out to all 10.
+- iPhone: tried `tools/face_viewer.py` (Quick Look LookAtCamera behaviour on scene start). Tested on iPhone 17 Pro, Dec 2026:
+  it tipped the sculpture onto its side AND stopped all animation (behaviours turn off Quick Look's auto-play).
+  Do NOT use. Quick Look has no other setting for the starting angle; the sculpture faces the way the phone
+  pointed when the AR camera opened.
