@@ -249,6 +249,20 @@
   <script>
     var viewer = document.getElementById('viewer');
 
+    // svIntercept: on Android, send "View in your space" straight to Scene Viewer through the Google app,
+    // the same route as the fallback button below. model-viewer's own launch can bounce back to the page.
+    function sceneViewerLink() {
+      var model = new URL(viewer.getAttribute('src'), location.href).href;
+      return 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(model) +
+        '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent(document.title) +
+        '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;' +
+        'S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0]) + ';end;';
+    }
+    if (/android/i.test(navigator.userAgent)) {
+      var mainBtn = viewer.querySelector('[slot="ar-button"]');
+      if (mainBtn) mainBtn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); location.href = sceneViewerLink(); }, true);
+    }
+
     // Keep the leaves drifting (some browsers pause autoplay)
     viewer.addEventListener('load', function () { try { viewer.play({ repetitions: Infinity }); } catch (e) {} });
 

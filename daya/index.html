@@ -180,6 +180,24 @@
   const faceFront = () => { mv.cameraOrbit = '0deg 78deg 105%'; mv.jumpCameraToGoal(); };
   const arBtn = mv.querySelector('[slot="ar-button"]');
   if (arBtn) { arBtn.addEventListener('pointerdown', faceFront, true); arBtn.addEventListener('click', faceFront, true); }
+
+  // ANDROID AR: always open Google's AR viewer (Scene Viewer) through the Google app ourselves.
+  // model-viewer's own Android launch can bounce straight back to the page (tap seems to do nothing,
+  // then the button disappears). The Google app route works from Chrome and Samsung Internet alike,
+  // plays the animation, and falls back to Google's 3D view if the phone has no AR.
+  const IS_ANDROID = /Android/i.test(navigator.userAgent);
+  function sceneViewerUrl() {
+    const model = new URL(mv.getAttribute('src'), location.href).href;
+    const back = location.href.split('#')[0];
+    return 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(model) +
+      '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent(document.title.split(' — ')[0]) +
+      '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;' +
+      'S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
+  }
+  if (IS_ANDROID) {
+    const svBtn = mv.querySelector('[slot="ar-button"]');
+    if (svBtn) svBtn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); location.href = sceneViewerUrl(); }, true);
+  }
   // Android has no Object/AR switch, so word the tip for it
   if (/Android/i.test(navigator.userAgent)) {
     document.getElementById('ar-tip').textContent = 'Lost it? Close the AR view and tap “View in your space” again to place it in front of you.';
@@ -206,21 +224,10 @@
         // Android AR runs through Chrome. QR scanners often open links in Samsung Internet or their own
         // in-app browser, where AR can't start. Put the fix where the AR button would be, and hide the
         // AR-only tips so it's the first thing visitors see. No install needed.
-        const ua = navigator.userAgent;
-        const inChrome = /Chrome\/\d/.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR|Firefox|YaBrowser|MiuiBrowser|UCBrowser|DuckDuckGo|Instagram|FBAN|FBAV/.test(ua);
         const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
         const box = document.createElement('div'); box.className = 'ar-fallback';
-        if (!inChrome) {
-          const chrome = 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-          box.innerHTML = '<p>To see her in your space, open this page in Chrome</p>' +
-            '<a class="ar-btn" href="' + chrome + '">' + cube + 'Open in Chrome</a>';
-        } else {
-          box.innerHTML = '<p>AR didn’t open on this phone. You can still turn and zoom her in 3D.</p>' +
-            '<a class="ar-btn" href="#" id="ar-retry">' + cube + 'Try again</a>';
-          box.querySelector('#ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
-        }
+        box.innerHTML = '<a class="ar-btn" href="' + sceneViewerUrl() + '">' + cube + 'View in your space</a>';
         mv.parentElement.appendChild(box);
-        ['ar-tip', 'hint'].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
         note.textContent = '';
         return;
       }

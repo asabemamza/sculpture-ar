@@ -174,3 +174,10 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   is UNSAFE and was not run. Normals present (skip), metallic 0, roughness left absent on purpose (matte; gloss caused Tara's
   whitish cast), already 4x in geometry (1.405 m, minY 0), 10 tiny open edges left (capping unsafe on a skinned mesh).
 - Added autoplay + animation-name so the leaves move. `/TARA-VIEWER` redirects to `/tara-viewer` (paths are case-sensitive).
+
+## Android AR launch (Dec 2026)
+- On Android every page now intercepts "View in your space" and opens Scene Viewer through the Google app
+  (`package=com.google.android.googlequicksearchbox`, mode=ar_preferred, resizable, fallback = the page without hash).
+  model-viewer's own Android launch (WebXR / its Scene Viewer handoff) could bounce back to the page so the tap seemed
+  to do nothing and the button vanished. Works from Chrome and Samsung Internet; iPhone path unchanged (Quick Look).
+- If model-viewer reports no AR on Android, the same Scene Viewer button is shown in the AR button's place.
