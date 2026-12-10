@@ -89,6 +89,8 @@
     border-radius: 999px; padding: 7px 14px; font: 500 13px Inter, sans-serif; cursor: pointer;
   }
   .note { color: var(--muted); font-size: 13px; text-align: center; padding: 8px 20px 0; min-height: 1.5em; }
+  .note .fix { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .note .fix a { color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 7px 14px; text-decoration: none; font-size: 12px; }
 
   footer {
     padding: 14px 20px max(18px, env(safe-area-inset-bottom));
@@ -194,6 +196,16 @@
     if (mv.canActivateAR) return;
     const isTouch = matchMedia('(pointer: coarse)').matches;
     if (isTouch) {
+      if (/Android/i.test(navigator.userAgent)) {
+        // Android AR needs Chrome + Google Play Services for AR. After one failed launch, model-viewer
+        // hides the AR button for that visit, so offer the fix and a clean retry.
+        note.innerHTML = 'To see her in your space, open this page in <b>Chrome</b> and install or update ' +
+          '<b>Google Play Services for AR</b>, then tap Try again.' +
+          '<span class="fix"><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Get Google Play Services for AR</a>' +
+          '<a href="#" id="ar-retry">Try again</a></span>';
+        document.getElementById('ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
+        return;
+      }
       note.textContent = 'This device doesn’t support AR, but you can rotate and zoom the sculpture in 3D.';
       return;
     }

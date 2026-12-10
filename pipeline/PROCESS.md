@@ -160,3 +160,10 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
 - Main address for print: **https://ar.asabemamza.com/<name>** (CNAME `ar` → Vercel, set in Wix DNS for asabemamza.com).
 - Print QR codes (SVG) in `pipeline/qr/`, error correction Q, verified by decoding. Print ≥ 2.5 cm wide.
 - The old `<name>-sculpture.vercel.app` addresses still work; new printed material should use ar.asabemamza.com.
+
+## Android "no AR" (Dec 2026)
+- GLB = Android (Scene Viewer / WebXR) and the 3D view; USDZ = iPhone only. Both are fine.
+- If Scene Viewer can't launch (not Chrome, or Google Play Services for AR missing/outdated), Android returns to
+  the page with `#model-viewer-no-ar-fallback` and model-viewer hides the AR button for that visit.
+- Pages now show Android visitors a fix: open in Chrome + install/update Google Play Services for AR, with a
+  Play Store button and a "Try again" button that reloads without the fallback marker.
