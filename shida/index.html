@@ -67,6 +67,11 @@
     box-shadow: 0 6px 24px rgba(0,0,0,0.18); cursor: pointer;
   }
   .ar-btn svg { width: 20px; height: 20px; }
+  /* Android without AR: the fix takes the AR button's place, right under the sculpture */
+  .ar-fallback { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: 92%;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .ar-fallback p { color: var(--ink); font-size: 13px; line-height: 1.4; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+  .ar-fallback .ar-btn { position: static; transform: none; text-decoration: none; }
 
   .ar-tip { margin: 10px 20px 0; text-align: center; color: var(--muted); font-size: 12px; }
   .hint {
@@ -199,18 +204,24 @@
     if (isTouch) {
       if (/Android/i.test(navigator.userAgent)) {
         // Android AR runs through Chrome. QR scanners often open links in Samsung Internet or their own
-        // in-app browser, where AR can't start, so offer a one-tap "Open in Chrome" (no install needed).
+        // in-app browser, where AR can't start. Put the fix where the AR button would be, and hide the
+        // AR-only tips so it's the first thing visitors see. No install needed.
         const ua = navigator.userAgent;
         const inChrome = /Chrome\/\d/.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR|Firefox|YaBrowser|MiuiBrowser|UCBrowser|DuckDuckGo|Instagram|FBAN|FBAV/.test(ua);
+        const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+        const box = document.createElement('div'); box.className = 'ar-fallback';
         if (!inChrome) {
           const chrome = 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-          note.innerHTML = 'To see her in your space, open this page in Chrome.' +
-            '<span class="fix"><a href="' + chrome + '">Open in Chrome</a></span>';
+          box.innerHTML = '<p>To see her in your space, open this page in Chrome</p>' +
+            '<a class="ar-btn" href="' + chrome + '">' + cube + 'Open in Chrome</a>';
         } else {
-          note.innerHTML = 'AR didn’t open on this phone. You can still turn and zoom her in 3D above.' +
-            '<span class="fix"><a href="#" id="ar-retry">Try again</a></span>';
-          document.getElementById('ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
+          box.innerHTML = '<p>AR didn’t open on this phone. You can still turn and zoom her in 3D.</p>' +
+            '<a class="ar-btn" href="#" id="ar-retry">' + cube + 'Try again</a>';
+          box.querySelector('#ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
         }
+        mv.parentElement.appendChild(box);
+        ['ar-tip', 'hint'].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+        note.textContent = '';
         return;
       }
       note.textContent = 'This device doesn’t support AR, but you can rotate and zoom the sculpture in 3D.';
