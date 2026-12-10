@@ -36,6 +36,7 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
+  body > * { flex-shrink: 0; }   /* let the page scroll instead of squashing text under the footer */
   body {
     background: var(--bg); color: var(--ink);
     font: 400 15px/1.5 Inter, system-ui, sans-serif;
@@ -197,13 +198,19 @@
     const isTouch = matchMedia('(pointer: coarse)').matches;
     if (isTouch) {
       if (/Android/i.test(navigator.userAgent)) {
-        // Android AR needs Chrome + Google Play Services for AR. After one failed launch, model-viewer
-        // hides the AR button for that visit, so offer the fix and a clean retry.
-        note.innerHTML = 'To see her in your space, open this page in <b>Chrome</b> and install or update ' +
-          '<b>Google Play Services for AR</b>, then tap Try again.' +
-          '<span class="fix"><a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Get Google Play Services for AR</a>' +
-          '<a href="#" id="ar-retry">Try again</a></span>';
-        document.getElementById('ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
+        // Android AR runs through Chrome. QR scanners often open links in Samsung Internet or their own
+        // in-app browser, where AR can't start, so offer a one-tap "Open in Chrome" (no install needed).
+        const ua = navigator.userAgent;
+        const inChrome = /Chrome\/\d/.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR|Firefox|YaBrowser|MiuiBrowser|UCBrowser|DuckDuckGo|Instagram|FBAN|FBAV/.test(ua);
+        if (!inChrome) {
+          const chrome = 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+          note.innerHTML = 'To see her in your space, open this page in Chrome.' +
+            '<span class="fix"><a href="' + chrome + '">Open in Chrome</a></span>';
+        } else {
+          note.innerHTML = 'AR didn’t open on this phone. You can still turn and zoom her in 3D above.' +
+            '<span class="fix"><a href="#" id="ar-retry">Try again</a></span>';
+          document.getElementById('ar-retry').addEventListener('click', (ev) => { ev.preventDefault(); location.replace(pageUrl); });
+        }
         return;
       }
       note.textContent = 'This device doesn’t support AR, but you can rotate and zoom the sculpture in 3D.';
