@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tara</title>
+  <meta name="description" content="Tara, viewable in 3D and in augmented reality.">
+  <meta property="og:title" content="Tara">
+  <meta property="og:description" content="View the sculpture in 3D, or place it in your own space.">
+  <meta name="theme-color" content="#f2ede4">
+  <!-- Opt out of Android browser "force dark". Samsung Internet and Chrome were algorithmically
+       darkening the gallery wall to brown and turning the mustard button dark red. -->
+  <meta name="color-scheme" content="light only">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      color-scheme: only light;   /* belt and braces with the meta tag above */
+      --wall: #f2ede4;
+      --wall-deep: #e4dbcd;
+      --ink: #1c1a17;
+      --ink-soft: #6f6759;
+      --rule: #cec3b1;
+      --mustard: #eca413;
+      --mustard-deep: #cb8d10;       /* same hue, 14% darker, for the press state */
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--wall);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    header { text-align: center; padding: 22px 20px 10px; flex: none; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(30px, 8vw, 44px);
+      letter-spacing: 0.01em;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .rule { width: 46px; height: 1px; background: var(--rule); margin: 14px auto 0; }
+
+    /* Gallery lighting: a soft pool of light behind the sculpture. */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 340px;
+      background:
+        radial-gradient(115% 80% at 50% 28%, #fffdf8 0%, var(--wall) 46%, var(--wall-deep) 100%);
+    }
+
+    /* Fill the stage via inset rather than height:100%, which collapses to zero against a
+       flex-sized parent and renders a blank page while the model still reports loaded:true. */
+    model-viewer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: #8a7c62;
+      --progress-mask: transparent;
+    }
+
+    .ar-button {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--ink);
+      color: #f7f3ec;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(40, 33, 22, 0.24);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ar-button:active { transform: translateX(-50%) scale(0.97); }
+    .ar-button svg { width: 17px; height: 17px; }
+
+    /* Shown only when model-viewer hides its own AR button on Android. It sits above the
+       viewer, which is position:absolute and would otherwise cover it. */
+    .ar-fallback { z-index: 2; text-decoration: none; }
+
+    [hidden] { display: none !important; }
+
+    /* Museum plate */
+    footer {
+      flex: none;
+      text-align: center;
+      padding: 16px 20px 24px;
+      border-top: 1px solid var(--rule);
+      background: var(--wall);
+    }
+
+    .plate-title {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      margin: 0 0 4px;
+    }
+
+    .plate-meta { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+    .hint { font-size: 12px; color: var(--ink-soft); margin: 10px 0 0; }
+    .site { margin: 14px 0 0; }
+
+    .site a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;              /* iOS minimum tap target */
+      padding: 0 22px;
+      border: none;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+      color: var(--ink);
+      background: var(--mustard);    /* always on, no hover state */
+      text-decoration: none;
+      transition: background-color 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Press feedback only, so a tap still registers visibly. */
+    .site a:active { background: var(--mustard-deep); }
+    .site a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    .banner {
+      display: none;
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: min(90%, 420px);
+      background: #fdeceb;
+      color: #7d2a24;
+      border: 1px solid #e6b7b2;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    @media (max-width: 380px) {
+      .ar-button { padding: 12px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Sculpture in 3D</p>
+    <h1>Tara</h1>
+    <div class="rule"></div>
+  </header>
+
+  <div class="stage">
+    <!-- ?v= is a cache buster. Scene Viewer and Quick Look cache the model by URL, so a phone that
+         already opened AR keeps showing the OLD file forever after a fix. Bump v on every asset
+         change. Vercel ignores the query string when serving the static file. -->
+    <model-viewer
+      id="viewer"
+      src="/models/tara.glb?v=6"
+      ios-src="/models/tara.usdz?v=7"
+      alt="Tara, a dark-glazed ceramic head with braided hair and green glazed leaves, with leaves drifting around it"
+      poster-color="transparent"
+      ar
+      ar-modes="scene-viewer webxr quick-look"
+      ar-scale="auto"
+      autoplay
+      animation-name="LeavesDrift"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="900"
+      rotation-per-second="14deg"
+      interaction-prompt="auto"
+      shadow-intensity="1"
+      shadow-softness="0.9"
+      exposure="1.05"
+      environment-image="neutral"
+      min-field-of-view="18deg"
+      max-field-of-view="55deg">
+      <button slot="ar-button" class="ar-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7z"/>
+          <path d="M3.6 7 12 11.6 20.4 7M12 11.6v9.8"/>
+        </svg>
+        View in your space
+      </button>
+      <div id="banner" class="banner">The 3D file could not load. Check your connection and reload.</div>
+    </model-viewer>
+
+    <!-- Android escape hatch, hidden unless model-viewer drops its own button. -->
+    <a id="sv-fallback" class="ar-button ar-fallback" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7z"/>
+        <path d="M3.6 7 12 11.6 20.4 7M12 11.6v9.8"/>
+      </svg>
+      View in your space
+    </a>
+  </div>
+
+  <footer>
+    <p class="plate-title">Tara</p>
+    <p class="plate-meta">Ceramic sculpture · 35 × 23 × 22 cm</p>
+    <p class="plate-meta">Drag to turn the sculpture. Pinch or scroll to zoom.</p>
+    <p class="hint" id="hint">Tap &ldquo;View in your space&rdquo; to place it in augmented reality.</p>
+    <p class="site">
+      <a href="https://asabemamza.com" target="_blank" rel="noopener">asabemamza.com</a>
+    </p>
+  </footer>
+
+  <script>
+    var viewer = document.getElementById('viewer');
+
+    // Keep the leaves drifting (some browsers pause autoplay)
+    viewer.addEventListener('load', function () { try { viewer.play({ repetitions: Infinity }); } catch (e) {} });
+
+    viewer.addEventListener('error', function () {
+      document.getElementById('banner').style.display = 'block';
+    });
+
+    // model-viewer removes its AR button whenever its capability probe fails, and on Android
+    // that probe can fail even when Scene Viewer would have worked, which leaves the page with
+    // no AR affordance at all. So when the button is gone on Android, offer a direct Scene
+    // Viewer intent, which does not depend on that probe.
+    viewer.addEventListener('load', function () {
+      if (viewer.canActivateAR) return;
+
+      var hint = document.getElementById('hint');
+      var isAndroid = /android/i.test(navigator.userAgent);
+
+      if (!isAndroid) {
+        hint.textContent = 'Open this page on a phone to place the sculpture in your space.';
+        return;
+      }
+
+      var model = new URL(viewer.getAttribute('src'), location.href).href;
+      var here = location.href;
+      var link =
+        'intent://arvr.google.com/scene-viewer/1.0' +
+        '?file=' + encodeURIComponent(model) +
+        '&mode=ar_preferred' +
+        '&resizable=true' +
+        '&title=' + encodeURIComponent(document.title) +
+        '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;' +
+        'action=android.intent.action.VIEW;' +
+        'S.browser_fallback_url=' + encodeURIComponent(here) + ';end;';
+
+      var btn = document.getElementById('sv-fallback');
+      btn.href = link;
+      btn.hidden = false;
+      btn.addEventListener('click', function () { window.va('event', { name: 'ar_fallback_used' }); });
+
+      hint.textContent =
+        'If AR does not open, install "Google Play Services for AR" from the Play Store.';
+    });
+  </script>
+
+  <!-- Vercel Web Analytics. A static page cannot use the @vercel/analytics React component shown
+       in the dashboard's Get Started panel; this script tag is the equivalent. The va() stub must
+       be defined BEFORE the script loads, so events fired early are queued rather than dropped. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <script>
+    // Engagement tracking. Bounce rate is structurally 100% on a one-page site, so these events
+    // are the real measure of whether someone engaged. Each fires at most ONCE per page load.
+    (function () {
+      var sent = {};
+      function track(name) {
+        if (sent[name]) return;
+        sent[name] = true;
+        window.va('event', { name: name });
+      }
+
+      var mv = document.getElementById('viewer');
+
+      // auto-rotate also emits camera-change, so this must filter to genuine user input.
+      // Without the source check it fires on every load and measures nothing.
+      mv.addEventListener('camera-change', function (e) {
+        if (e.detail && e.detail.source === 'user-interaction') track('model_rotated');
+      });
+
+      // Tapping the button is intent; session-started is AR actually opening. The pair tells you
+      // whether AR is failing on real devices.
+      var arBtn = document.querySelector('.ar-button');
+      if (arBtn) arBtn.addEventListener('click', function () { track('ar_opened'); });
+
+      mv.addEventListener('ar-status', function (e) {
+        if (e.detail && e.detail.status === 'session-started') track('ar_session_started');
+      });
+
+      var siteLink = document.querySelector('.site a');
+      if (siteLink) siteLink.addEventListener('click', function () { track('artist_site_clicked'); });
+
+      // 15 seconds of ACTUAL attention, accumulated. A single setTimeout samples visibility at one
+      // instant and misses anyone who glanced away then, or who tapped into AR (which hides the
+      // page) before the timer landed.
+      var visibleSeconds = 0;
+      var iv = setInterval(function () {
+        if (document.visibilityState !== 'visible') return;
+        if (++visibleSeconds >= 15) { clearInterval(iv); track('engaged_15s'); }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

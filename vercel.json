@@ -46,6 +46,16 @@
       "source": "/lady-tara/",
       "destination": "/tara",
       "permanent": true
+    },
+    {
+      "source": "/TARA-VIEWER",
+      "destination": "/tara-viewer",
+      "permanent": true
+    },
+    {
+      "source": "/TARA-VIEWER/",
+      "destination": "/tara-viewer",
+      "permanent": true
     }
   ]
 }

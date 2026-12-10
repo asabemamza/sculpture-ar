@@ -167,3 +167,10 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   the page with `#model-viewer-no-ar-fallback` and model-viewer hides the AR button for that visit.
 - Pages: on Android, if AR is unavailable and the page is not in Chrome (Samsung Internet, QR-scanner in-app
   browsers), show a one-tap "Open in Chrome" (intent link, no install). In Chrome, show "Try again" (reload without marker).
+
+## Tara viewer (brief: ARTWORK_VIEWER_REPLICATION_PROMPT, Dec 2026)
+- Page `/tara-viewer` (light "gallery wall" template). Uses the live animated files /models/tara.glb?v=6 and tara.usdz?v=7, unchanged.
+- Preflight (`tools/inspect_assets.py` + manual sculpture checks): animated + skinned + 6 meshes, so the brief's asset pipeline
+  is UNSAFE and was not run. Normals present (skip), metallic 0, roughness left absent on purpose (matte; gloss caused Tara's
+  whitish cast), already 4x in geometry (1.405 m, minY 0), 10 tiny open edges left (capping unsafe on a skinned mesh).
+- Added autoplay + animation-name so the leaves move. `/TARA-VIEWER` redirects to `/tara-viewer` (paths are case-sensitive).
