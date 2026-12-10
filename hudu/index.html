@@ -10,9 +10,6 @@
 <meta property="og:image" content="/posters/hudu.webp?v=2">
 <meta name="theme-color" content="#f2ede4">
 <meta name="color-scheme" content="light only">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="/models/hudu.glb?v=2" as="fetch" type="model/gltf-binary" crossorigin>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
@@ -120,7 +117,7 @@
   .ar-btn:active { transform: translateX(-50%) scale(0.97); }
   .ar-btn svg { width: 17px; height: 17px; }
   .ar-fallback .ar-btn:active { transform: scale(0.97); }
-  .ar-fallback p { color: var(--ink); text-shadow: 0 1px 6px rgba(255, 253, 248, 0.9); }
+  .ar-fallback p { color: var(--ink); text-shadow: none; background: rgba(242, 237, 228, 0.92); border-radius: 10px; padding: 6px 12px; }
   .link-btn {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
     border: none; border-radius: 999px; background: var(--mustard); color: var(--ink);
@@ -131,12 +128,46 @@
   .link-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   footer { border-top: 1px solid var(--rule); background: var(--wall); }
   @media (max-width: 380px) { .ar-btn { padding: 12px 20px; font-size: 14px; } }
+
+  /* ===== Brief STEP 3 layout and type: header plate, centred museum caption, mustard site button ===== */
+  html, body { height: auto; min-height: 100%; margin: 0; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+         min-height: 100vh; min-height: 100dvh;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  [hidden] { display: none !important; }
+  header { display: block; text-align: center; padding: 22px 20px 10px; flex: none; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 500;
+       font-size: clamp(30px, 8vw, 44px); letter-spacing: 0.01em; line-height: 1.05; margin: 0; }
+  .rule { width: 46px; height: 1px; background: var(--rule); margin: 14px auto 0; }
+  .stage { display: block; position: relative; flex: 1 1 auto; min-height: 340px; }
+  /* inset, not height:100%, which collapses against a flex-sized parent */
+  model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+  .ar-tip { color: var(--ink-soft); }
+  .desktop h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 500; }
+  footer { display: block; flex: none; text-align: center; padding: 16px 20px 24px; border-top: 1px solid var(--rule);
+           background: var(--wall); color: var(--ink); font-size: 15px; }
+  .plate-title { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: 15px; margin: 0 0 4px; }
+  .plate-meta { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+  footer .hint { display: block; padding: 0; font-size: 12px; color: var(--ink-soft); margin: 10px 0 0; }
+  .site { margin: 14px 0 0; }
+  .site a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
+    border: none; border-radius: 999px; font-size: 13px; letter-spacing: 0.04em; text-transform: lowercase;
+    color: var(--ink); background: var(--mustard); text-decoration: none;
+    transition: background-color 120ms ease; -webkit-tap-highlight-color: transparent;
+  }
+  .site a:active { background: var(--mustard-deep); }
+  .site a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .banner { display: none; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); max-width: min(90%, 420px);
+    background: #fdeceb; color: #7d2a24; border: 1px solid #e6b7b2; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; text-align: center; }
 </style>
 </head>
 <body>
   <header>
+    <p class="eyebrow">Sculpture in 3D</p>
     <h1>Hudu</h1>
-    <div class="meta"><em>Ceramic sculpture</em><br>30 × 16 × 12 cm</div>
+    <div class="rule"></div>
   </header>
 
   <div class="stage">
@@ -165,23 +196,24 @@
       exposure="1.05"
       shadow-intensity="1"
       shadow-softness="0.9"
-      interaction-prompt="none"
+      interaction-prompt="auto"
+      auto-rotate
+      auto-rotate-delay="900"
+      rotation-per-second="14deg"
+      min-field-of-view="18deg"
+      max-field-of-view="55deg"
       loading="eager">
       <button slot="ar-button" class="ar-btn" aria-label="View Hudu in your space">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7z"/><path d="M3.6 7 12 11.6 20.4 7M12 11.6v9.8"/>
         </svg>
         View in your space
       </button>
+      <div id="banner" class="banner">The 3D file could not load. Check your connection and reload.</div>
     </model-viewer>
   </div>
 
   <p class="ar-tip" id="ar-tip">Lost it? Switch to Object and back to AR to place it in front of you.</p>
-  <div class="hint" id="hint">
-    <span>Place it on the floor or a table</span>
-    <span>Pinch to resize</span>
-    <span>Walk around it</span>
-  </div>
   <p class="note" id="note" role="status"></p>
 
   <section class="desktop" id="desktop" aria-label="Open on your phone">
@@ -194,8 +226,12 @@
   </section>
 
   <footer>
-    <span>Drag to rotate · Scroll or pinch to zoom</span>
-    <span>3D scan of the original work</span>
+    <p class="plate-title">Hudu</p>
+    <p class="plate-meta">Ceramic sculpture · 30 × 16 × 12 cm</p>
+    <p class="plate-meta">Drag to turn the sculpture. Pinch or scroll to zoom.</p>
+    <p class="plate-meta">3D scan of the original work</p>
+    <p class="hint" id="hint">Tap &ldquo;View in your space&rdquo; to place it in augmented reality.</p>
+    <p class="site"><a href="https://asabemamza.com" target="_blank" rel="noopener">asabemamza.com</a></p>
   </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -203,7 +239,7 @@
   const mv = document.getElementById('mv');
   // Always start AR from her front: snap the 3D view back to face-on just before AR opens,
   // so browser AR places her facing the visitor rather than whichever side they last turned to.
-  const faceFront = () => { mv.cameraOrbit = '0deg 78deg 105%'; mv.jumpCameraToGoal(); };
+  const faceFront = () => { mv.cameraOrbit = '0deg 78deg 105%'; mv.jumpCameraToGoal(); if (mv.resetTurntableRotation) mv.resetTurntableRotation(0); };
   const arBtn = mv.querySelector('[slot="ar-button"]');
   if (arBtn) { arBtn.addEventListener('pointerdown', faceFront, true); arBtn.addEventListener('click', faceFront, true); }
   // Android has no Object/AR switch, so word the tip for it
@@ -234,7 +270,7 @@
         // AR-only tips so it's the first thing visitors see. No install needed.
         const ua = navigator.userAgent;
         const inChrome = /Chrome\/\d/.test(ua) && !/SamsungBrowser|; wv\)|EdgA|OPR|Firefox|YaBrowser|MiuiBrowser|UCBrowser|DuckDuckGo|Instagram|FBAN|FBAV/.test(ua);
-        const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+        const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7z"/><path d="M3.6 7 12 11.6 20.4 7M12 11.6v9.8"/></svg>';
         const box = document.createElement('div'); box.className = 'ar-fallback';
         if (!inChrome) {
           const chrome = 'intent://' + pageUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
@@ -275,6 +311,31 @@
     a.href = src; a.download = 'hudu-ar-qr.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
+</script>
+
+<script>
+  // Error banner (brief STEP 3.10)
+  document.getElementById('mv').addEventListener('error', function () { document.getElementById('banner').style.display = 'block'; });
+</script>
+<!-- Vercel Web Analytics (brief STEP 7). Page views on the free plan; the custom events below only record on Pro. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  (function () {
+    var sent = {};
+    function track(name) { if (sent[name]) return; sent[name] = true; window.va('event', { name: name }); }
+    var mv = document.getElementById('mv');
+    mv.addEventListener('camera-change', function (e) { if (e.detail && e.detail.source === 'user-interaction') track('model_rotated'); });
+    var arBtn = document.querySelector('.ar-btn');
+    if (arBtn) arBtn.addEventListener('click', function () { track('ar_opened'); });
+    mv.addEventListener('ar-status', function (e) { if (e.detail && e.detail.status === 'session-started') track('ar_session_started'); });
+    var siteLink = document.querySelector('.site a');
+    if (siteLink) siteLink.addEventListener('click', function () { track('artist_site_clicked'); });
+    var visibleSeconds = 0;
+    var iv = setInterval(function () { if (document.visibilityState !== 'visible') return; if (++visibleSeconds >= 15) { clearInterval(iv); track('engaged_15s'); } }, 1000);
+  })();
 </script>
 </body>
 </html>

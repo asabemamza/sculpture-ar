@@ -198,3 +198,9 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
 - Dec 9, 11:30 pm: 10 sculpture pages restyled to the brief's STEP 3 gallery-plate colours/buttons/backgrounds
   (tokens, light-only, 28% stage spotlight, ink AR button with #f7f3ec text and warm shadow, mustard secondary button,
   footer hairline). CSS + theme-color/color-scheme meta only; page content and scripts byte-identical (Version 1 behaviour).
+- Dec 9, 11:50 pm: rest of the brief applied to the 10 pages: eyebrow + serif title + 46px hairline header; centred museum
+  caption footer (title, medium/size, instructions, single #hint line, mustard asabemamza.com button); error banner; auto-rotate
+  (900 ms delay, 14deg/s), interaction prompt auto, FOV 18–55deg; 1.8 cube icon; model-viewer inset:0; Vercel analytics.
+  faceFront also calls resetTurntableRotation(0) so auto-rotate can't make AR start side-on. "Lost it?" tip kept under the AR button.
+- New capitals QR codes (25x25, black on white, error M) in pipeline/qr_v2; /TARA … /BAKWAI redirect to the lowercase pages.
+  Old lowercase QR codes still work.

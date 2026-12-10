@@ -56,6 +56,106 @@
       "source": "/TARA-VIEWER/",
       "destination": "/tara-viewer",
       "permanent": true
+    },
+    {
+      "source": "/TARA",
+      "destination": "/tara",
+      "permanent": true
+    },
+    {
+      "source": "/TARA/",
+      "destination": "/tara",
+      "permanent": true
+    },
+    {
+      "source": "/GOOMA",
+      "destination": "/gooma",
+      "permanent": true
+    },
+    {
+      "source": "/GOOMA/",
+      "destination": "/gooma",
+      "permanent": true
+    },
+    {
+      "source": "/BIYU",
+      "destination": "/biyu",
+      "permanent": true
+    },
+    {
+      "source": "/BIYU/",
+      "destination": "/biyu",
+      "permanent": true
+    },
+    {
+      "source": "/DAYA",
+      "destination": "/daya",
+      "permanent": true
+    },
+    {
+      "source": "/DAYA/",
+      "destination": "/daya",
+      "permanent": true
+    },
+    {
+      "source": "/BIYAR",
+      "destination": "/biyar",
+      "permanent": true
+    },
+    {
+      "source": "/BIYAR/",
+      "destination": "/biyar",
+      "permanent": true
+    },
+    {
+      "source": "/SHIDA",
+      "destination": "/shida",
+      "permanent": true
+    },
+    {
+      "source": "/SHIDA/",
+      "destination": "/shida",
+      "permanent": true
+    },
+    {
+      "source": "/TAKWAS",
+      "destination": "/takwas",
+      "permanent": true
+    },
+    {
+      "source": "/TAKWAS/",
+      "destination": "/takwas",
+      "permanent": true
+    },
+    {
+      "source": "/HUDU",
+      "destination": "/hudu",
+      "permanent": true
+    },
+    {
+      "source": "/HUDU/",
+      "destination": "/hudu",
+      "permanent": true
+    },
+    {
+      "source": "/UKU",
+      "destination": "/uku",
+      "permanent": true
+    },
+    {
+      "source": "/UKU/",
+      "destination": "/uku",
+      "permanent": true
+    },
+    {
+      "source": "/BAKWAI",
+      "destination": "/bakwai",
+      "permanent": true
+    },
+    {
+      "source": "/BAKWAI/",
+      "destination": "/bakwai",
+      "permanent": true
     }
   ]
 }
