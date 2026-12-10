@@ -195,3 +195,6 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   if AR is unavailable on Android: "Open in Chrome" outside Chrome, "Try again" in Chrome), plus Version 5's two CSS
   lines (.ar-fallback z-index 3; .copy style). The Scene Viewer interception / Firefox copy-link code is removed.
   /tara-viewer is not affected by this decision (separate page from the brief).
+- Dec 9, 11:30 pm: 10 sculpture pages restyled to the brief's STEP 3 gallery-plate colours/buttons/backgrounds
+  (tokens, light-only, 28% stage spotlight, ink AR button with #f7f3ec text and warm shadow, mustard secondary button,
+  footer hairline). CSS + theme-color/color-scheme meta only; page content and scripts byte-identical (Version 1 behaviour).

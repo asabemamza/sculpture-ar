@@ -8,7 +8,8 @@
 <meta property="og:title" content="Uku — View in Your Space">
 <meta property="og:description" content="A ceramic sculpture in augmented reality. Scan, place, walk around it.">
 <meta property="og:image" content="/posters/uku.webp?v=1">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content="#f2ede4">
+<meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -23,16 +24,6 @@
     --leaf: #4f7a3a;
     --btn: #1f1c18;
     --btn-ink: #f7f5f0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #161411; --ink: #eee9df; --muted: #a39b8e; --line: #34302a;
-      --leaf: #8fbf6e; --btn: #eee9df; --btn-ink: #161411;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #161411; --ink: #eee9df; --muted: #a39b8e; --line: #34302a;
-    --leaf: #8fbf6e; --btn: #eee9df; --btn-ink: #161411;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
@@ -106,6 +97,40 @@
   @media (max-width: 520px) {
     .desktop.show { flex-direction: column; text-align: center; }
   }
+
+  /* ===== Gallery-plate design from the ARTWORK_VIEWER brief (STEP 3): colours, buttons and backgrounds only.
+     Behaviour, scripts and model-viewer settings are unchanged. ===== */
+  :root {
+    color-scheme: only light;          /* with the meta tag: stop Android "force dark" */
+    --wall: #f2ede4; --wall-deep: #e4dbcd; --ink: #1c1a17; --ink-soft: #6f6759;
+    --rule: #cec3b1; --mustard: #eca413; --mustard-deep: #cb8d10;
+    --bg: var(--wall); --muted: var(--ink-soft); --line: var(--rule);
+    --btn: var(--ink); --btn-ink: #f7f3ec;
+  }
+  html, body { background: var(--wall); -webkit-font-smoothing: antialiased; }
+  /* gallery light: lit core at 28% height, behind the upper body of the sculpture */
+  .stage { background: radial-gradient(115% 80% at 50% 28%, #fffdf8 0%, var(--wall) 46%, var(--wall-deep) 100%); }
+  model-viewer { background: transparent; --poster-color: transparent; --progress-bar-color: #8a7c62; --progress-mask: transparent; }
+  .ar-btn {
+    bottom: 20px; gap: 9px; padding: 13px 24px;
+    background: var(--ink); color: #f7f3ec; border: none; border-radius: 999px;
+    font: 600 15px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em;
+    white-space: nowrap; box-shadow: 0 6px 20px rgba(40, 33, 22, 0.24); -webkit-tap-highlight-color: transparent;
+  }
+  .ar-btn:active { transform: translateX(-50%) scale(0.97); }
+  .ar-btn svg { width: 17px; height: 17px; }
+  .ar-fallback .ar-btn:active { transform: scale(0.97); }
+  .ar-fallback p { color: var(--ink); text-shadow: 0 1px 6px rgba(255, 253, 248, 0.9); }
+  .link-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
+    border: none; border-radius: 999px; background: var(--mustard); color: var(--ink);
+    font: 500 13px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.04em;
+    text-decoration: none; transition: background-color 120ms ease; -webkit-tap-highlight-color: transparent;
+  }
+  .link-btn:active { background: var(--mustard-deep); }
+  .link-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  footer { border-top: 1px solid var(--rule); background: var(--wall); }
+  @media (max-width: 380px) { .ar-btn { padding: 12px 20px; font-size: 14px; } }
 </style>
 </head>
 <body>
