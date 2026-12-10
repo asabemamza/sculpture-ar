@@ -181,3 +181,6 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   model-viewer's own Android launch (WebXR / its Scene Viewer handoff) could bounce back to the page so the tap seemed
   to do nothing and the button vanished. Works from Chrome and Samsung Internet; iPhone path unchanged (Quick Look).
 - If model-viewer reports no AR on Android, the same Scene Viewer button is shown in the AR button's place.
+- Update: a JS redirect from the click handler was still not reliable on Android. Now, on Android, model-viewer's button
+  is hidden and replaced at load by a plain <a href="intent://arvr.google.com/scene-viewer/1.0?...googlequicksearchbox...">
+  in the same place/style (Google's documented HTML method), so the visitor's tap lands on a real link. iPhone unchanged.

@@ -259,8 +259,12 @@
         'S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0]) + ';end;';
     }
     if (/android/i.test(navigator.userAgent)) {
+      // Android: swap model-viewer's button for the plain Scene Viewer link (Google's documented method),
+      // shown straight away in the same place, so the visitor's tap lands on a real link.
       var mainBtn = viewer.querySelector('[slot="ar-button"]');
-      if (mainBtn) mainBtn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); location.href = sceneViewerLink(); }, true);
+      if (mainBtn) mainBtn.style.setProperty('display', 'none', 'important');
+      var sv = document.getElementById('sv-fallback');
+      sv.href = sceneViewerLink(); sv.hidden = false;
     }
 
     // Keep the leaves drifting (some browsers pause autoplay)
@@ -297,13 +301,7 @@
         'action=android.intent.action.VIEW;' +
         'S.browser_fallback_url=' + encodeURIComponent(here) + ';end;';
 
-      var btn = document.getElementById('sv-fallback');
-      btn.href = link;
-      btn.hidden = false;
-      btn.addEventListener('click', function () { window.va('event', { name: 'ar_fallback_used' }); });
-
-      hint.textContent =
-        'If AR does not open, install "Google Play Services for AR" from the Play Store.';
+      // Android already shows the Scene Viewer link (see svIntercept above)
     });
   </script>
 

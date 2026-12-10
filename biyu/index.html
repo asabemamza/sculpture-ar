@@ -68,7 +68,7 @@
   }
   .ar-btn svg { width: 20px; height: 20px; }
   /* Android without AR: the fix takes the AR button's place, right under the sculpture */
-  .ar-fallback { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: 92%;
+  .ar-fallback { z-index: 3; position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: 92%;
     display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .ar-fallback p { color: var(--ink); font-size: 13px; line-height: 1.4; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
   .ar-fallback .ar-btn { position: static; transform: none; text-decoration: none; }
@@ -195,8 +195,15 @@
       'S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
   }
   if (IS_ANDROID) {
+    // Like iPhone's built-in Quick Look, Android needs the visitor's own tap to land on a real link.
+    // So on Android, model-viewer's button is swapped for a plain <a> to Scene Viewer (Google's documented
+    // method), in the same place and style, ready before the 3D model finishes loading.
     const svBtn = mv.querySelector('[slot="ar-button"]');
-    if (svBtn) svBtn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); location.href = sceneViewerUrl(); }, true);
+    if (svBtn) svBtn.style.setProperty('display', 'none', 'important');
+    const cubeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+    const svBox = document.createElement('div'); svBox.className = 'ar-fallback'; svBox.id = 'sv-launch';
+    svBox.innerHTML = '<a class="ar-btn" href="' + sceneViewerUrl() + '">' + cubeIcon + 'View in your space</a>';
+    mv.parentElement.appendChild(svBox);
   }
   // Android has no Object/AR switch, so word the tip for it
   if (/Android/i.test(navigator.userAgent)) {
@@ -220,17 +227,7 @@
     if (mv.canActivateAR) return;
     const isTouch = matchMedia('(pointer: coarse)').matches;
     if (isTouch) {
-      if (/Android/i.test(navigator.userAgent)) {
-        // Android AR runs through Chrome. QR scanners often open links in Samsung Internet or their own
-        // in-app browser, where AR can't start. Put the fix where the AR button would be, and hide the
-        // AR-only tips so it's the first thing visitors see. No install needed.
-        const cube = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
-        const box = document.createElement('div'); box.className = 'ar-fallback';
-        box.innerHTML = '<a class="ar-btn" href="' + sceneViewerUrl() + '">' + cube + 'View in your space</a>';
-        mv.parentElement.appendChild(box);
-        note.textContent = '';
-        return;
-      }
+      if (IS_ANDROID) return;   // Android always has the Scene Viewer link (see above)
       note.textContent = 'This device doesn’t support AR, but you can rotate and zoom the sculpture in 3D.';
       return;
     }
