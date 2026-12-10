@@ -204,3 +204,4 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   faceFront also calls resetTurntableRotation(0) so auto-rotate can't make AR start side-on. "Lost it?" tip kept under the AR button.
 - New capitals QR codes (25x25, black on white, error M) in pipeline/qr_v2; /TARA … /BAKWAI redirect to the lowercase pages.
   Old lowercase QR codes still work.
+- Dec 10: removed the test pages /versions/* and /ar-test. The 10 sculpture pages, /tara-viewer, models, gallery and redirects untouched.
