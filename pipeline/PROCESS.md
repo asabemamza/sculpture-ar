@@ -190,3 +190,8 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   Chrome / Samsung Internet: Scene Viewer link via the Google app. iPhone (any browser): Quick Look, unchanged.
 - Firefox: the Chrome intent now carries S.browser_fallback_url=page#chrome-blocked; when Firefox blocks app hand-offs
   ('Open links in apps' = Never) the page reloads with that marker and tells the visitor to copy the link into Chrome.
+- DECISION (Dec 9, 10:55 pm): Asabe tested the labelled versions on her Android phone; **Version 1 (commit a3fa696)**
+  is the one that works. All 10 sculpture pages are now Version 1's behaviour exactly (model-viewer's own AR button;
+  if AR is unavailable on Android: "Open in Chrome" outside Chrome, "Try again" in Chrome), plus Version 5's two CSS
+  lines (.ar-fallback z-index 3; .copy style). The Scene Viewer interception / Firefox copy-link code is removed.
+  /tara-viewer is not affected by this decision (separate page from the brief).
