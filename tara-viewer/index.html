@@ -265,6 +265,13 @@
       if (mainBtn) mainBtn.style.setProperty('display', 'none', 'important');
       var sv = document.getElementById('sv-fallback');
       sv.href = sceneViewerLink(); sv.hidden = false;
+      if (/Firefox\//.test(navigator.userAgent)) {
+        // Firefox on Android has no AR of its own and blocks links to Google's AR viewer: send visitors to Chrome.
+        var here = location.href.split('#')[0];
+        sv.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        sv.lastChild.textContent = ' Open in Chrome';
+        document.getElementById('hint').textContent = 'AR doesn’t open in Firefox. Tap “Open in Chrome”, or open Chrome and go to ' + here.replace(/^https?:\/\//, '');
+      }
     }
 
     // Keep the leaves drifting (some browsers pause autoplay)

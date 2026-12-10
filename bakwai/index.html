@@ -72,6 +72,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .ar-fallback p { color: var(--ink); font-size: 13px; line-height: 1.4; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
   .ar-fallback .ar-btn { position: static; transform: none; text-decoration: none; }
+  .ar-fallback .copy { background: none; border: 0; color: var(--ink); font: 500 13px Inter, sans-serif; text-decoration: underline; padding: 4px; cursor: pointer; }
 
   .ar-tip { margin: 10px 20px 0; text-align: center; color: var(--muted); font-size: 12px; }
   .hint {
@@ -202,7 +203,23 @@
     if (svBtn) svBtn.style.setProperty('display', 'none', 'important');
     const cubeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
     const svBox = document.createElement('div'); svBox.className = 'ar-fallback'; svBox.id = 'sv-launch';
-    svBox.innerHTML = '<a class="ar-btn" href="' + sceneViewerUrl() + '">' + cubeIcon + 'View in your space</a>';
+    if (/Firefox\//.test(navigator.userAgent)) {
+      // Firefox on Android has no AR of its own and blocks links that open Google's AR viewer,
+      // so send visitors to Chrome (with a copy-link backup in case Firefox blocks that too).
+      const here = location.href.split('#')[0];
+      const chromeUrl = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+      svBox.innerHTML = '<p>AR doesn’t open in Firefox. Open this page in Chrome to see her in your space.</p>' +
+        '<a class="ar-btn" href="' + chromeUrl + '">' + cubeIcon + 'Open in Chrome</a>' +
+        '<button class="copy" type="button">or copy the link to paste into Chrome</button>';
+      svBox.querySelector('.copy').addEventListener('click', (ev) => {
+        const b = ev.currentTarget;
+        (navigator.clipboard ? navigator.clipboard.writeText(here) : Promise.reject()).then(
+          () => { b.textContent = 'Link copied. Open Chrome and paste it.'; },
+          () => { b.textContent = here; });
+      });
+    } else {
+      svBox.innerHTML = '<a class="ar-btn" href="' + sceneViewerUrl() + '">' + cubeIcon + 'View in your space</a>';
+    }
     mv.parentElement.appendChild(svBox);
   }
   // Android has no Object/AR switch, so word the tip for it

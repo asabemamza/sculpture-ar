@@ -184,3 +184,7 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
 - Update: a JS redirect from the click handler was still not reliable on Android. Now, on Android, model-viewer's button
   is hidden and replaced at load by a plain <a href="intent://arvr.google.com/scene-viewer/1.0?...googlequicksearchbox...">
   in the same place/style (Google's documented HTML method), so the visitor's tap lands on a real link. iPhone unchanged.
+- Root cause of "nothing happens" on the test Samsung: the QR link opened in **Firefox for Android** (UA Gecko/Firefox).
+  Firefox has no WebXR, model-viewer excludes it from Scene Viewer, and Firefox can block links that open other apps.
+  Pages now detect Android Firefox and show "Open in Chrome" (intent to com.android.chrome) + a copy-link backup.
+  Chrome / Samsung Internet: Scene Viewer link via the Google app. iPhone (any browser): Quick Look, unchanged.
