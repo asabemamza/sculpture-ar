@@ -188,3 +188,5 @@ text to "Lost it? Close the AR view and tap “View in your space” again to pl
   Firefox has no WebXR, model-viewer excludes it from Scene Viewer, and Firefox can block links that open other apps.
   Pages now detect Android Firefox and show "Open in Chrome" (intent to com.android.chrome) + a copy-link backup.
   Chrome / Samsung Internet: Scene Viewer link via the Google app. iPhone (any browser): Quick Look, unchanged.
+- Firefox: the Chrome intent now carries S.browser_fallback_url=page#chrome-blocked; when Firefox blocks app hand-offs
+  ('Open links in apps' = Never) the page reloads with that marker and tells the visitor to copy the link into Chrome.

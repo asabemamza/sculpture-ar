@@ -207,8 +207,13 @@
       // Firefox on Android has no AR of its own and blocks links that open Google's AR viewer,
       // so send visitors to Chrome (with a copy-link backup in case Firefox blocks that too).
       const here = location.href.split('#')[0];
-      const chromeUrl = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-      svBox.innerHTML = '<p>AR doesn’t open in Firefox. Open this page in Chrome to see her in your space.</p>' +
+      // If Firefox blocks opening Chrome it returns here with #chrome-blocked, so we can say what to do instead.
+      const chromeUrl = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;' +
+        'S.browser_fallback_url=' + encodeURIComponent(here + '#chrome-blocked') + ';end';
+      const blocked = location.hash === '#chrome-blocked';
+      svBox.innerHTML = (blocked
+        ? '<p>Firefox is set not to open other apps. Copy the link and paste it into Chrome to see her in your space.</p>'
+        : '<p>AR doesn’t open in Firefox. Open this page in Chrome to see her in your space.</p>') +
         '<a class="ar-btn" href="' + chromeUrl + '">' + cubeIcon + 'Open in Chrome</a>' +
         '<button class="copy" type="button">or copy the link to paste into Chrome</button>';
       svBox.querySelector('.copy').addEventListener('click', (ev) => {

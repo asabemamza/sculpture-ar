@@ -268,9 +268,12 @@
       if (/Firefox\//.test(navigator.userAgent)) {
         // Firefox on Android has no AR of its own and blocks links to Google's AR viewer: send visitors to Chrome.
         var here = location.href.split('#')[0];
-        sv.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        sv.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;' +
+          'S.browser_fallback_url=' + encodeURIComponent(here + '#chrome-blocked') + ';end';
         sv.lastChild.textContent = ' Open in Chrome';
-        document.getElementById('hint').textContent = 'AR doesn’t open in Firefox. Tap “Open in Chrome”, or open Chrome and go to ' + here.replace(/^https?:\/\//, '');
+        document.getElementById('hint').textContent = (location.hash === '#chrome-blocked'
+          ? 'Firefox is set not to open other apps. Open Chrome and go to '
+          : 'AR doesn’t open in Firefox. Tap “Open in Chrome”, or open Chrome and go to ') + here.replace(/^https?:\/\//, '');
       }
     }
 
