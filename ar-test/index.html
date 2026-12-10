@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light only">
+<title>Android AR test</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #f2ede4; color: #1c1a17; padding: 16px 16px 40px; }
+  h1 { font-size: 20px; margin: 4px 0 6px; }
+  p { margin: 0 0 12px; color: #6f6759; font-size: 13px; }
+  .t { display: flex; align-items: center; gap: 12px; background: #1c1a17; color: #f7f3ec; text-decoration: none;
+       border: 0; border-radius: 14px; padding: 14px 16px; margin: 10px 0; font: 600 15px system-ui; width: 100%; text-align: left; }
+  .t b { background: #eca413; color: #1c1a17; border-radius: 999px; min-width: 30px; height: 30px; display: grid; place-items: center; }
+  .t small { display: block; font-weight: 400; opacity: .7; font-size: 12px; }
+  model-viewer { width: 100%; height: 220px; background: #e4dbcd; border-radius: 14px; margin-top: 10px; }
+  #info { font: 12px/1.5 ui-monospace, monospace; background: #fff; border-radius: 10px; padding: 10px; word-break: break-all; color: #333; }
+</style>
+</head>
+<body>
+  <h1>Android AR test</h1>
+  <p>Tap each button. After each one, come back to this page and note the number. Tell me which numbers <b>opened the camera with the sculpture</b>, and what the others did (nothing / error / 3D only).</p>
+
+  <a class="t" id="t1"><b>1</b><span>Google app, AR<small>Scene Viewer through the Google app (what the pages use now)</small></span></a>
+  <a class="t" id="t2"><b>2</b><span>Google Play Services for AR<small>Scene Viewer through the AR service directly</small></span></a>
+  <a class="t" id="t3"><b>3</b><span>Plain web link<small>arvr.google.com link, no app named</small></span></a>
+  <a class="t" id="t4"><b>4</b><span>Google app, 3D only<small>checks whether the Google app opens at all</small></span></a>
+  <button class="t" id="t5" type="button"><b>5</b><span>Browser AR (model-viewer)<small>AR inside the browser, needs Chrome</small></span></button>
+
+  <model-viewer id="mv" src="/models/tara.glb?v=6" ar ar-modes="webxr scene-viewer" ar-scale="auto" camera-controls autoplay
+    animation-name="LeavesDrift" camera-orbit="0deg 78deg 105%" environment-image="neutral"></model-viewer>
+
+  <p style="margin-top:14px">Phone details (send me a screenshot of this box too):</p>
+  <div id="info">loading…</div>
+
+<script>
+  var here = location.href.split('#')[0];
+  var model = new URL('/models/tara.glb?v=6', location.href).href;
+  var q = '?file=' + encodeURIComponent(model) + '&title=Tara&resizable=true';
+  var fb = ';S.browser_fallback_url=' + encodeURIComponent(here + '#came-back') + ';end;';
+  function intent(mode, pkg) {
+    return 'intent://arvr.google.com/scene-viewer/1.0' + q + '&mode=' + mode +
+      '#Intent;scheme=https;package=' + pkg + ';action=android.intent.action.VIEW' + fb;
+  }
+  document.getElementById('t1').href = intent('ar_preferred', 'com.google.android.googlequicksearchbox');
+  document.getElementById('t2').href = intent('ar_only', 'com.google.ar.core');
+  document.getElementById('t3').href = 'https://arvr.google.com/scene-viewer/1.0' + q + '&mode=ar_preferred';
+  document.getElementById('t4').href = intent('3d_only', 'com.google.android.googlequicksearchbox');
+
+  var mv = document.getElementById('mv');
+  document.getElementById('t5').addEventListener('click', function () { mv.activateAR(); });
+
+  function info(extra) {
+    document.getElementById('info').textContent =
+      'browser: ' + navigator.userAgent + '\n' +
+      'came back from an app: ' + (location.hash === '#came-back' || location.hash === '#model-viewer-no-ar-fallback') + '\n' +
+      'model-viewer says AR available: ' + mv.canActivateAR + '\n' +
+      'browser AR (WebXR) present: ' + ('xr' in navigator) + (extra || '');
+  }
+  customElements.whenDefined('model-viewer').then(function () {
+    var done = function () {
+      if (navigator.xr && navigator.xr.isSessionSupported) {
+        navigator.xr.isSessionSupported('immersive-ar').then(function (ok) { info('\nbrowser AR supported: ' + ok); }, function () { info('\nbrowser AR check failed'); });
+      } else info();
+    };
+    if (mv.loaded) done(); else mv.addEventListener('load', done, { once: true });
+    info();
+  });
+  mv.addEventListener('ar-status', function (e) { info('\nlast AR status: ' + e.detail.status); });
+</script>
+</body>
+</html>
